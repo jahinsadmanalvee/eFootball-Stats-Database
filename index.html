@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7fb"><title>eFootball Stats Database — Player Statistics</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2f2f7"><title>eFootball Stats Database — Player Statistics</title>
 <style>
 :root{--bg:#0b120f;--panel:#121d18;--panel2:#182720;--line:#293a30;--text:#f3f6f2;--muted:#9daf9f;--green:#b7f36b;--gold:#f3d27a;--red:#ff8e8e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#1b3b29 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1280px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:var(--green);color:#142011;display:grid;place-items:center;font-weight:950;font-size:21px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}.brand h1{font-size:21px;letter-spacing:1px;margin:1px 0}.brand p{color:var(--muted);margin:0;font-size:12px}.actions,.filters{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:10px 13px;font-weight:700}.btn.primary{background:var(--green);border-color:var(--green);color:#15200f}.btn.gold{background:#493a17;border-color:#8b702d;color:#ffe7a0}.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:15px;margin-bottom:20px}.heroMain,.heroSide,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#17251d,#101914);border-radius:18px;padding:22px}.heroMain h2{font-size:clamp(27px,4vw,43px);line-height:1.05;margin:12px 0}.heroMain p,.heroSide p{color:var(--muted)}.tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #45613d;background:#20351f;color:var(--green);border-radius:100px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:12px;border:1px solid #2d4034;background:#0b1510a8;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:24px}.heroSide h3{margin:0 0 5px}.miniList{display:grid;gap:10px}.mini{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#d5ff9b,#659e38);color:#142010;display:grid;place-items:center;font-weight:900;flex-shrink:0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.mini .name{font-weight:750}.mini .sub{font-size:12px;color:var(--muted)}.mini .right{margin-left:auto;text-align:right;font-weight:850}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.nav button{border:1px solid var(--line);background:#121d18;color:var(--muted);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:750}.nav button.active{background:var(--green);color:#142011;border-color:var(--green)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 12px}.toolbar h2{font-size:19px;margin:0}.field{background:#101a14;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--text);min-width:145px;outline:none}.field:focus{border-color:var(--green)}.tableWrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#101813}table{width:100%;border-collapse:collapse;min-width:820px}th,td{padding:12px 13px;border-bottom:1px solid #26362c;text-align:center;vertical-align:middle;white-space:nowrap}th{font-size:10px;letter-spacing:.6px;line-height:1.35;text-transform:uppercase;color:#a9bbaa;background:#18251d;user-select:none;text-align:center}th:first-child,td:first-child{text-align:center}th:nth-child(2),td:nth-child(2){text-align:left}#goalkeeperNote th:nth-child(n+3),#goalkeeperNote td:nth-child(n+3){text-align:center}#goalkeeperNote th{white-space:normal;min-width:78px}#goalkeeperNote th:nth-child(2),#goalkeeperNote td:nth-child(2){text-align:left}#goalkeeperNote td{padding:12px 10px}tbody tr:hover{background:#19281f}tbody tr:last-child td{border-bottom:0}.playerCell{display:flex;align-items:center;gap:10px;min-width:185px}.playerCell .avatar{width:36px;height:36px;border-radius:10px}.playerName{font-weight:800}.rank{color:var(--muted);font-size:12px}.num{font-variant-numeric:tabular-nums;font-weight:700}.highlight{color:var(--green)}.viewBtn{border:1px solid #3a4e3d;background:#203126;color:var(--green);padding:6px 9px;border-radius:8px;font-size:12px;font-weight:800}.empty{text-align:center;padding:30px;color:var(--muted)}.hidden{display:none!important}.sectionNote{border:1px dashed #40513a;background:#132018;border-radius:14px;padding:18px;color:var(--muted);margin:12px 0}.panel{margin:20px 0}.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel h2{margin:0 0 5px}.potmHero{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:radial-gradient(ellipse at 20% 30%,#56431766,transparent 55%),linear-gradient(135deg,#211d12,#121912);border:1px solid #6e5724;border-radius:18px;padding:20px;margin:15px 0}.ballon{width:120px;height:140px;display:grid;place-items:center}.ballon svg{width:100%;height:100%;filter:drop-shadow(0 8px 12px #0008)}.winnerName{font-size:clamp(23px,4vw,34px);font-weight:900;margin:5px 0}.goldText{color:#f5d77d}.pill{display:inline-block;border:1px solid #7e652a;background:#3b3016;color:#ffe8a4;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:850}.archiveGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.archiveCard{border:1px solid var(--line);background:#142019;border-radius:14px;padding:15px}.archiveCard h3{margin:0 0 10px;font-size:15px}.archiveWinner{display:flex;align-items:center;gap:10px}.archiveWinner .miniTrophy{width:40px;height:44px;flex-shrink:0}.archiveWinner strong{display:block}.archiveWinner small{color:var(--muted)}.archiveCard button{margin-top:12px}.profilePhotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.profilePhotoCard{border:1px solid var(--line);background:#17241b;border-radius:14px;padding:12px;min-width:0}.profilePhotoCard h3{font-size:13px;margin:0 0 9px;color:var(--muted)}.profilePhotoCard img{display:block;width:100%;height:200px;object-fit:contain;border-radius:9px;background:#0b120f}.profilePhotoPlaceholder{height:200px;display:grid;place-items:center;border:1px dashed #40513a;border-radius:9px;color:var(--muted);text-align:center;padding:12px}.modal{position:fixed;inset:0;background:#030705e8;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.dialog{width:min(760px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:20px;background:#111c15;padding:22px;box-shadow:0 25px 100px #0009}.dialogHead{display:flex;align-items:center;gap:14px}.dialogHead .avatar{width:72px;height:72px;font-size:22px}.dialogHead h2{margin:0;font-size:25px}.dialogHead p{margin:4px 0;color:var(--muted)}.close{margin-left:auto;align-self:flex-start}.detailGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.detail{border:1px solid var(--line);border-radius:12px;padding:13px;background:#17241b}.detail small{display:block;color:var(--muted);font-size:11px}.detail strong{font-size:23px}.adminNote{background:#1c2a20;border:1px solid #40513a;border-radius:10px;padding:11px;color:#d6e4d1;font-size:12px;margin:10px 0}.adminForm{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.adminForm label{display:grid;gap:5px;color:var(--muted);font-size:12px}.adminForm input,.adminForm select{width:100%;min-width:0}.imageControl{min-width:0;align-content:start;grid-template-rows:auto minmax(110px,auto) auto auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:#142019;display:grid;gap:8px}.preview{width:100%;height:110px;object-fit:contain;border-radius:8px;background:#0b120f}.previewPlaceholder{height:110px;display:grid;place-items:center;color:var(--muted);border:1px dashed #40513a;border-radius:8px}.imageButtons{display:flex;gap:8px;flex-wrap:wrap}.imageButtons .btn{width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}.imageControl input[type="file"]{width:100%;min-width:0;font-size:12px}
 /* Equal-width image upload cards in Admin Edit; prevent native file controls and long labels from widening grid tracks. */
@@ -362,161 +362,79 @@ body{padding-bottom:82px}#mainTabs button{flex:1;min-width:0;border:0;background
   }
 }
 </style>
-
-<style id="word-smart-design-v3-7-1">
-/* Word Smart visual system adapted for ESD 3.7.1 */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style id="word-smart-design-v3-7-2">
 :root{
-  --bg:#f5f7fb!important;--panel:#ffffff!important;--panel2:#eef3fb!important;
-  --line:#e3e9f2!important;--text:#202b3c!important;--muted:#718096!important;
-  --green:#3978d6!important;--gold:#3978d6!important;--red:#d95757!important;
-  --ws-blue:#3978d6;--ws-blue-dark:#244f92;--ws-green:#16845b;
-  --ws-border:#e3e9f2;--ws-shadow:0 5px 18px rgba(32,55,90,.055);
+ --bg:#f2f2f7!important;--panel:#fff!important;--panel2:#f8fafc!important;--line:#e2e8f0!important;
+ --text:#0f172a!important;--muted:#64748b!important;--green:#3978d6!important;--gold:#c9974c!important;--red:#b93821!important;
+ --ws-blue:#3978d6;--ws-blue-dark:#244f92;--ws-sage:#167b54;--ws-rail:#e2e8f0;
+ --ws-shadow:0 8px 24px -12px rgba(0,0,0,.09);
+ --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+ --sans:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;
+ --mono:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;
 }
 *{box-sizing:border-box}
-html{background:#f5f7fb!important;scroll-behavior:smooth}
-body{margin:0!important;background:#f5f7fb!important;color:#202b3c!important;font-family:'DM Sans','Manrope',system-ui,-apple-system,'Segoe UI',sans-serif!important;font-size:14px;line-height:1.5}
-button,input,select,textarea{font-family:inherit!important}
-.wrap{width:calc(100% - 245px)!important;max-width:none!important;margin:0 0 0 245px!important;padding:26px clamp(18px,3vw,42px)!important}
-.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px!important;padding:0 0 18px;border-bottom:1px solid #e8edf5}
-.brand{gap:12px;align-items:center}
-.logo{width:44px!important;height:44px!important;border-radius:13px!important;background:linear-gradient(135deg,#3978d6,#244f92)!important;color:#fff!important;box-shadow:0 5px 12px rgba(57,120,214,.18)!important}
-.brand h1{font-family:'Manrope','DM Sans',sans-serif!important;font-size:20px!important;font-weight:800!important;letter-spacing:-.4px!important;color:#202b3c!important}
-.brand p{color:#718096!important}
+html,body{background:#f2f2f7!important;color:#0f172a!important;font-family:var(--sans)!important;-webkit-font-smoothing:antialiased}
+body{margin:0!important;min-height:100vh;padding-bottom:104px!important}
+button,input,select,textarea{font-family:var(--sans)!important}
+.wrap{max-width:1280px!important;width:100%!important;margin:0 auto!important;padding:20px clamp(12px,2.5vw,28px) 110px!important}
+.top{padding-bottom:16px;border-bottom:1px solid #e2e8f0;margin-bottom:18px!important}
+.brand h1{font-family:var(--sans)!important;color:#0f172a!important;font-size:21px!important;font-weight:800!important;letter-spacing:-.45px!important}
+.brand p{color:#64748b!important}
+.logo{background:linear-gradient(135deg,#3978d6,#244f92)!important;color:#fff!important;box-shadow:0 5px 14px #3978d626!important}
 .eyebrow,.tag{color:#3978d6!important}
-.actions{gap:8px}
-.btn{border:1px solid #dce5f1!important;background:#fff!important;color:#40516a!important;border-radius:10px!important;padding:10px 14px!important;font-weight:700!important;box-shadow:none!important;transition:background .15s,border-color .15s,transform .15s}
-.btn:hover{border-color:#9bbce9!important;background:#f4f8ff!important}
-.btn:active{transform:scale(.985)}
-.btn.primary{background:#3978d6!important;border-color:#3978d6!important;color:#fff!important}
-.btn.primary:hover{background:#244f92!important;border-color:#244f92!important}
-.btn.gold{background:#3978d6!important;border-color:#3978d6!important;color:#fff!important}
-.hero{display:grid;grid-template-columns:1fr!important;gap:14px;margin:0 0 18px!important}
-.heroMain,.heroSide,.panel,.milestoneComposer,.adminSectionBox{border:1px solid #e3e9f2!important;background:#fff!important;border-radius:16px!important;padding:20px!important;box-shadow:var(--ws-shadow)!important}
-.heroMain h2{font-family:'Manrope','DM Sans',sans-serif!important;color:#244f92!important;font-size:clamp(24px,3vw,34px)!important;line-height:1.2!important;margin:8px 0!important}
-.heroMain p,.heroSide p{color:#718096!important}
+.btn{border:1px solid #e2e8f0!important;background:#fff!important;color:#334155!important;border-radius:10px!important;box-shadow:none!important;font-weight:700!important}
+.btn.primary,.btn.gold{background:#3978d6!important;border-color:#3978d6!important;color:#fff!important}
+.btn:hover{background:#f4f8ff!important;border-color:#b8cdec!important}
+.btn.primary:hover,.btn.gold:hover{background:#244f92!important}
+.hero{grid-template-columns:1fr!important;gap:14px!important}
+.heroMain,.heroSide,.panel,.milestoneComposer,.adminSectionBox{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:16px!important;box-shadow:var(--ws-shadow)!important;color:#0f172a!important}
+.heroMain h2{font-family:var(--serif)!important;color:#244f92!important;font-weight:600!important;line-height:1.12!important}
+.heroMain p,.heroSide p,.sortHint{color:#64748b!important}
 .heroTagline{color:#244f92!important;text-shadow:none!important}
-.tag{border:1px solid #d8e6f8!important;background:#eef5ff!important;color:#3978d6!important;border-radius:999px!important}
-.stats{gap:12px}
-.stat,.detail{border:1px solid #e3e9f2!important;background:#f8faff!important;border-radius:12px!important;color:#202b3c!important}
-.stat small,.detail small{color:#718096!important}
-.stat strong,.detail strong{color:#244f92!important}
-.nav{gap:8px;margin:14px 0!important}
-.nav button{border:1px solid #e0e8f3!important;background:#fff!important;color:#617188!important;border-radius:10px!important;box-shadow:none!important}
-.nav button.active{background:#eaf2ff!important;border-color:#cbdcf5!important;color:#244f92!important}
-.toolbar{margin:20px 0 12px!important}
-.toolbar h2,.panel h2,.panel h3,.exploreTitle{font-family:'Manrope','DM Sans',sans-serif!important;color:#26364d!important;font-weight:800!important}
-.field{background:#fff!important;border:1px solid #dfe6f0!important;border-radius:9px!important;color:#26364d!important;min-width:145px;box-shadow:none!important}
-.field::placeholder{color:#9aa8ba!important}
-.field:focus{border-color:#3978d6!important;box-shadow:0 0 0 3px rgba(57,120,214,.1)!important;outline:none!important}
-.tableWrap,.awardTableWrap{border:1px solid #e3e9f2!important;border-radius:13px!important;background:#fff!important;box-shadow:var(--ws-shadow)!important}
-table{color:#34445b!important}
-th{background:#f1f5fb!important;color:#65758d!important;border-bottom:1px solid #e3e9f2!important}
-th,td{border-bottom:1px solid #edf1f6!important}
-tbody tr:hover{background:#f6f9ff!important}
-tbody tr:last-child td{border-bottom:0!important}
-.playerName,.spotName{color:#26364d!important}
-.rank,.sortHint,.spotMeta,.archiveWinner small{color:#718096!important}
-.highlight,.spotlightRank{color:#3978d6!important}
-.viewBtn{border:1px solid #cbdcf5!important;background:#eef5ff!important;color:#244f92!important;border-radius:8px!important}
-.empty{color:#718096!important}
-.sectionNote{border:1px dashed #cbd8e8!important;background:#f7faff!important;color:#718096!important;border-radius:12px!important}
-.avatar{background:#e7f0ff!important;color:#244f92!important}
-.spotlightCard{border:1px solid #e3e9f2!important;background:#fff!important;border-radius:13px!important;box-shadow:var(--ws-shadow)!important}
-.spotGoals{color:#3978d6!important}
-.accountTabs{gap:8px!important}
-.accountTabs button{border:1px solid #dfe7f2!important;background:#fff!important;color:#718096!important;border-radius:10px!important;padding:10px 18px!important;font-weight:750!important}
-.accountTabs button.active{background:#3978d6!important;border-color:#3978d6!important;color:#fff!important}
-.potmHero{background:#eef5ff!important;border:1px solid #d8e6f8!important;border-radius:16px!important;box-shadow:none!important}
-.winnerName,.goldText{color:#244f92!important}
-.pill{border:1px solid #cbdcf5!important;background:#eef5ff!important;color:#244f92!important}
-.archiveCard{border:1px solid #e3e9f2!important;background:#fff!important;border-radius:13px!important;box-shadow:var(--ws-shadow)!important}
-.profilePhotoCard{border:1px solid #e3e9f2!important;background:#fff!important;border-radius:12px!important}
-.profilePhotoCard h3{color:#718096!important}
-.profilePhotoCard img{background:#f3f6fb!important}
-.profilePhotoPlaceholder{border-color:#d7e1ee!important;color:#718096!important;background:#f8faff!important}
-.dialog{border:1px solid #e3e9f2!important;border-radius:18px!important;background:#fff!important;color:#26364d!important;box-shadow:0 20px 70px rgba(28,48,80,.18)!important}
-.modal{background:rgba(31,45,66,.38)!important;backdrop-filter:blur(3px)}
-.dialogHead h2,.detail strong{color:#244f92!important}
-.adminNote{background:#eef5ff!important;border:1px solid #d8e6f8!important;color:#526783!important}
-.imageControl{border:1px solid #e3e9f2!important;background:#f8faff!important}
-.preview,.previewPlaceholder{background:#f1f5fb!important}
-.footerCredit{border-color:#e3e9f2!important}
-.footerCredit .dev{color:#3978d6!important}
-.footerCredit .rights,.footerCredit .site{color:#8290a3!important}
-/* Replace the previous black/gold award treatment with the Word Smart blue/white palette. */
-#pageAwards .awardPanel,#pageArchive .awardPanel,.awardPanel{border:1px solid #dfe7f2!important;background:#fff!important;box-shadow:var(--ws-shadow)!important}
-.awardPanel h3,.awardPanel .awardSub,.awardPanel .goldText,.awardPanel .winnerStats,.monthlyAwardsTitle{color:#244f92!important;text-shadow:none!important}
-.awardPanel .pill,.awardPanel .btn.gold{background:#eef5ff!important;border-color:#cbdcf5!important;color:#244f92!important}
-.awardTableWrap{border-color:#e3e9f2!important;background:#fff!important}
-.awardTable th{background:#eef3fb!important;color:#5e708a!important}
-.awardTable td{color:#34445b!important}
-.awardTable .highlight{color:#3978d6!important}
-.awardIcon svg,.ballon svg{filter:grayscale(1) saturate(.15)!important;opacity:.82}
-#awardInlineDetails{border:1px solid #dfe7f2!important;background:#f8faff!important}
-#awardInlineDetails .awardInlineHead h3{color:#244f92!important}
-.archiveCard h3,.archiveWinner strong{color:#26364d!important}
-#pageAwards .awardArchiveLink{border-color:#e3e9f2!important}
-#openAwardsArchive{background:#3978d6!important;border-color:#3978d6!important;color:#fff!important}
-/* Milestone feed and admin composer */
-.milestoneComposer{background:#fff!important}
-.milestoneCard{border:1px solid #e3e9f2!important;background:#fff!important;border-radius:14px!important;box-shadow:var(--ws-shadow)!important}
-.milestoneCard h3{color:#26364d!important}
-.milestoneCard p,.milestoneDate{color:#718096!important}
-.milestonePhoto{background:#eef3fb!important}
-.milestoneActions .btn{background:#fff!important}
-/* Desktop: Word Smart-style fixed white sidebar. */
-#mainTabs{position:fixed!important;left:0!important;top:0!important;bottom:0!important;transform:none!important;width:245px!important;height:100vh!important;z-index:30!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;margin:0!important;padding:22px 14px!important;border:0!important;border-right:1px solid #e5ebf3!important;border-radius:0!important;background:#fff!important;box-shadow:3px 0 18px rgba(31,54,88,.035)!important}
-#mainTabs::before{content:'ESD';display:grid;place-items:center;width:48px;height:48px;margin:0 0 5px 5px;border-radius:14px;background:linear-gradient(135deg,#3978d6,#244f92);color:#fff;font:800 19px 'Manrope','DM Sans',sans-serif;letter-spacing:-1px}
-#mainTabs::after{content:'eFootball Stats Database';position:absolute;top:31px;left:76px;right:10px;color:#26364d;font:800 13px/1.3 'Manrope','DM Sans',sans-serif}
-#mainTabs button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-height:44px!important;flex:0 0 auto!important;margin:2px 0!important;padding:10px 12px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#64748b!important;text-align:left!important;font-size:13px!important;font-weight:700!important;line-height:1.25!important;white-space:normal!important;box-shadow:none!important}
-#mainTabs button::before{display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;color:#8292a8;font-size:18px;font-weight:500}
-#mainTabs button[data-page="stats"]::before{content:'▦'}
-#mainTabs button[data-page="milestone"]::before{content:'▤'}
-#mainTabs button[data-page="comparison"]::before{content:'⇄'}
-#mainTabs button[data-page="awards"]::before{content:'★'}
-#mainTabs button br{display:none}
-#mainTabs button.active{background:#edf4ff!important;color:#244f92!important}
-#mainTabs button.active::before{color:#3978d6}
-#mainTabs button:hover:not(.active){background:#f6f8fc!important;color:#34445b!important}
-body{padding-bottom:24px!important}
-/* Responsive mobile navigation matches Word Smart's bottom bar. */
-@media(max-width:760px){
-  .wrap{width:100%!important;margin:0!important;padding:16px 14px 100px!important}
-  #mainTabs{left:0!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;width:100%!important;height:auto!important;min-height:68px!important;flex-direction:row!important;align-items:stretch!important;justify-content:space-around!important;gap:3px!important;padding:7px 6px max(7px,env(safe-area-inset-bottom))!important;border:0!important;border-top:1px solid #e3e9f2!important;border-radius:14px 14px 0 0!important;background:rgba(255,255,255,.98)!important;box-shadow:0 -5px 20px rgba(31,54,88,.08)!important;backdrop-filter:blur(12px)}
-  #mainTabs::before,#mainTabs::after{display:none!important;content:none!important}
-  #mainTabs button{display:flex!important;flex:1 1 0!important;min-width:0!important;min-height:52px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;margin:0!important;padding:5px 2px!important;border-radius:9px!important;text-align:center!important;font-size:10.5px!important;line-height:1.2!important}
-  #mainTabs button::before{flex:0 0 auto!important;width:auto!important;height:20px!important;font-size:18px!important}
-  #mainTabs button br{display:none!important}
-  body{padding-bottom:0!important}
-  .top{align-items:flex-start!important;flex-direction:row!important;flex-wrap:wrap!important;gap:12px!important}
-  .brand h1{font-size:17px!important}
-  .actions{width:auto!important;margin:0!important}
-  .spotlightGrid,.awardGrid,.columnLabelEditor{grid-template-columns:1fr!important}
-  .filters{width:100%}
-  .filters .field{min-width:0;flex:1}
-}
-@media(max-width:560px){
-  .wrap{padding:13px 11px 100px!important}
-  .brand h1{font-size:16px!important}
-  .logo{width:40px!important;height:40px!important}
-  .btn{padding:9px 11px!important;font-size:12px!important}
-  .heroMain,.heroSide,.panel,.milestoneComposer,.adminSectionBox{padding:15px!important;border-radius:13px!important}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .toolbar{align-items:flex-start!important}
-  .toolbar h2{font-size:17px!important}
-  .field{min-width:0!important}
-  .accountTabs button{flex:1!important;max-width:none!important;padding:9px 8px!important}
-  .potmHero{grid-template-columns:80px minmax(0,1fr)!important;padding:13px!important}
-  .ballon{width:76px!important;height:95px!important}
-  .detailGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
+.tag{background:#eef4fb!important;border:1px solid #d9e6f6!important;color:#3978d6!important}
+.stat,.detail{background:#f8fafc!important;border:1px solid #e2e8f0!important;border-radius:12px!important;color:#0f172a!important}
+.stat small,.detail small{color:#64748b!important}.stat strong,.detail strong{color:#244f92!important}
+.toolbar h2,.panel h2,.panel h3,.exploreTitle,.monthlyAwardsTitle{font-family:var(--sans)!important;color:#1e293b!important;font-weight:800!important}
+.field,.adminForm input,.adminForm select,.adminForm textarea{background:#fff!important;border:1px solid #dbe3ee!important;color:#0f172a!important;border-radius:10px!important}
+.field:focus{border-color:#3978d6!important;box-shadow:0 0 0 3px #3978d61a!important}
+.tableWrap{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important}
+table{color:#1e293b!important}th{background:#f1f5f9!important;color:#64748b!important;border-color:#e2e8f0!important}td{border-color:#edf1f6!important}tbody tr:hover{background:#f8fbff!important}
+.highlight,.monthlyAwardsTitle,.goldText{color:#3978d6!important}
+.potmHero{background:linear-gradient(135deg,#f8fafc,#eef4fb)!important;border:1px solid #dbe6f4!important;border-radius:16px!important}
+.pill{background:#eef4fb!important;border:1px solid #d8e6f8!important;color:#3978d6!important}
+.archiveCard,.profilePhotoCard,.imageControl{background:#fff!important;border:1px solid #e2e8f0!important;color:#0f172a!important;border-radius:14px!important}
+.archiveCard small,.profilePhotoCard h3{color:#64748b!important}
+.dialog{background:#fff!important;border:1px solid #e2e8f0!important;color:#0f172a!important;box-shadow:0 24px 70px #0f172a26!important}
+.modal{background:#0f172a80!important}
+.adminNote,.sectionNote{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#64748b!important}
+.footerCredit,.foot{color:#64748b!important}
+/* Word Smart-inspired floating bottom navigation. It stays visible above Android safe-area controls. */
+#mainTabs{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:min(560px,calc(100% - 24px))!important;min-height:70px!important;height:auto!important;z-index:9999!important;display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:space-around!important;gap:5px!important;margin:0!important;padding:7px!important;border:1px solid rgba(226,232,240,.95)!important;border-radius:20px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 8px 28px rgba(15,23,42,.13)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+#mainTabs::before,#mainTabs::after{display:none!important;content:none!important}
+#mainTabs button{appearance:none!important;-webkit-appearance:none!important;position:relative!important;display:flex!important;flex:1 1 0!important;min-width:0!important;min-height:54px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;padding:6px 3px!important;border:0!important;border-radius:13px!important;background:transparent!important;color:#7b8798!important;text-align:center!important;font-size:10.5px!important;font-weight:600!important;line-height:1.15!important;letter-spacing:0!important;white-space:normal!important;box-shadow:none!important;transition:background .16s ease,color .16s ease,transform .16s ease!important}
+#mainTabs button .navIcon{display:grid!important;place-items:center!important;width:22px!important;height:22px!important;font-size:20px!important;line-height:1!important;color:inherit!important}
+#mainTabs button .navLabel{display:block!important;font-size:10.5px!important;line-height:1.1!important;font-weight:650!important;white-space:nowrap!important}
+#mainTabs button.active{background:#edf4ff!important;color:#3978d6!important}
+#mainTabs button.active .navIcon{color:#3978d6!important}
+#mainTabs button:active{transform:scale(.96)!important}
+#mainTabs button.hidden{display:none!important}
+.esdPage{animation:none!important}
+@media(max-width:780px){.wrap{padding:14px 12px 112px!important}.top{align-items:flex-start!important}.heroMain,.heroSide,.panel{padding:16px!important}#mainTabs{width:calc(100% - 16px)!important;bottom:calc(6px + env(safe-area-inset-bottom,0px))!important;min-height:68px!important;border-radius:18px!important;padding:6px!important}}
+@media(max-width:420px){#mainTabs button .navLabel{font-size:9.5px!important}.brand h1{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){#mainTabs button{transition:none!important}}
 </style>
 </head><body><div class="wrap">
 <header class="top"><div class="brand"><div><h1>eFootball Stats Database</h1></div></div><div class="actions"><button class="btn gold hidden" id="compareBtn" type="button">Compare Players</button><button class="btn primary" id="adminBtn">Admin Login</button></div></header>
-<nav id="mainTabs" aria-label="Main navigation"><button class="active" data-page="stats">Stats</button><button data-page="milestone">Milestone</button><button data-page="comparison">Player<br>Comparison</button><button data-page="awards">Awards</button></nav>
+<nav id="mainTabs" aria-label="Main navigation">
+<button class="active" data-page="stats" type="button"><span class="navIcon ti ti-chart-bar" aria-hidden="true"></span><span class="navLabel">Stats</span></button>
+<button data-page="milestone" type="button"><span class="navIcon ti ti-flag" aria-hidden="true"></span><span class="navLabel">Milestone</span></button>
+<button data-page="comparison" type="button"><span class="navIcon ti ti-arrows-left-right" aria-hidden="true"></span><span class="navLabel">Compare</span></button>
+<button data-page="awards" type="button"><span class="navIcon ti ti-trophy" aria-hidden="true"></span><span class="navLabel">Awards</span></button>
+</nav>
 <section id="pageStats" class="esdPage active">
 <div class="accountTabs" id="accountTabs"><button class="active" data-account="account_1">Account 1</button><button data-account="account_2">Account 2</button></div>
 <section class="hero"><div class="heroMain"><span class="tag">● PLAYER STATISTICS</span><h2 class="heroTagline">Every Position Matters<br>Every Contribution Counts</h2></div></section><section class="panel" id="spotlightSection"><div class="panelHead"><div><div class="eyebrow">LEADERBOARD SPOTLIGHT</div><h2 style="margin:4px 0">Top 3 Goal Scorers</h2></div></div><div class="spotlightGrid" id="spotlight"></div><div class="panelHead" style="margin-top:18px"><div><h2 style="margin:4px 0">Top 3 Assist Providers</h2></div></div><div class="spotlightGrid" id="assistSpotlight"></div></section>
@@ -539,7 +457,7 @@ body{padding-bottom:24px!important}
 </section>
 <section id="pageArchive" class="esdPage"><button class="btn archiveBack" id="backToAwards" type="button">← Back to Awards</button>
 <section class="panel" id="potmArchiveSection"><div class="panelHead"><div><h2 class="monthlyAwardsTitle">Monthly Winners Archive</h2><span id="archiveCount" style="color:var(--muted);font-size:12px"></span></div></div><div id="potmArchive" class="archiveGrid"></div></section></section>
-<footer class="footerCredit"><div class="dev">Developed by: Jahin Sadman Alvee</div><div class="rights">© 2026 · All rights reserved.</div><div class="site">eFootball Stats Database (Version 3.7.1)</div></footer></div>
+<footer class="footerCredit"><div class="dev">Developed by: Jahin Sadman Alvee</div><div class="rights">© 2026 · All rights reserved.</div><div class="site">eFootball Stats Database (Version 3.7.2)</div></footer></div>
 <div class="modal" id="profileModal"><div class="dialog"><div class="dialogHead"><div class="profileHead"><div class="profileHeadPhoto" id="profileAvatar">ES</div><div class="profileHeadCopy"><h2 id="profileName">Player</h2></div></div><button class="btn close" id="closeProfile">✕</button></div><div id="profileCountry" class="profileCountryLine"></div><div id="profileAwards" class="profileAwardsSection"></div><div id="profileRecent"></div><h3 class="profileSectionTitle">Total Stats</h3><div class="detailGrid" id="profileStats"></div><div class="profilePhotos profileCardPhotoOnly"><section class="profilePhotoCard"><h3>PLAYER CARD PHOTO</h3><div id="profileCardImage"></div></section></div></div></div>
 <div class="modal" id="compareModal"><div class="dialog"><div class="dialogHead"><div><div class="eyebrow">HEAD-TO-HEAD</div><h2 style="margin:4px 0 0">Player Comparison</h2><p style="margin:4px 0;color:var(--muted)">Compare matching stat types side by side.</p></div><button class="btn close" id="closeCompare">✕</button></div><div class="adminForm" style="margin-top:16px"><label>Player 1<input class="field compareSearch" id="compareSearch1" placeholder="Type player name…" autocomplete="off"><input type="hidden" id="comparePlayer1" value=""><div class="suggestions" id="compareSuggestions1"></div></label><label>Player 2<input class="field compareSearch" id="compareSearch2" placeholder="Type player name…" autocomplete="off"><input type="hidden" id="comparePlayer2" value=""><div class="suggestions" id="compareSuggestions2"></div></label></div><div id="comparisonResults" style="margin-top:18px"><div class="sectionNote">Choose two players to compare their overall statistics.</div></div></div></div>
 
@@ -803,4 +721,11 @@ function showAwardHistory(type,playerName){
 
 
 document.getElementById("sectionNav").addEventListener("click",e=>{const b=e.target.closest("[data-section]");if(!b)return;currentSection=b.dataset.section;document.getElementById("search").value="";render()});document.getElementById("search").addEventListener("input",render);document.getElementById("sortBy").addEventListener("change",render);document.getElementById("sortDir").addEventListener("change",render);document.getElementById("tbody").addEventListener("click",e=>{const b=e.target.closest("[data-profile]");if(b)showProfile(b.dataset.profile)});document.getElementById("gkTbody").addEventListener("click",e=>{const b=e.target.closest("[data-profile]");if(b)showProfile(b.dataset.profile)});document.body.addEventListener("click",e=>{const h=e.target.closest("[data-award-history]");if(h){showAwardHistory(h.dataset.awardHistory,h.dataset.playerName);return}const pv=e.target.closest("[data-preview-full]");if(pv){showPreviewFullList(pv.dataset.previewFull);return}const b=e.target.closest("[data-archive]");if(b)showArchive(b.dataset.archive)});
-document.getElementById("closeProfile").onclick=()=>document.getElementById("profileModal").classList.remove("show");document.getElementById("compareBtn").onclick=()=>{fillComparisonSelects();document.getElementById("compareModal").classList.add("show")};document.getElementById("closeCompare").onclick=()=>document.getElementById("compareModal").classList.remove("show");[1,2].forEach(n=>{document.getElementById("compareSearch"+n).addEventListener("input",()=>{document.getElementById("comparePlayer"+n).value="";document.getElementById("comparisonResults").innerHTML="<div class=\"sectionNote\">Choose two different players to compare.</div>";showCompareSuggestions(n)});document.getElementById("compareSearch"+n).addEventListener("focus",()=>showCompareSuggestions(n));document.getElementById("compareSuggestions"+n).addEventListener("click",e=>{const b=e.target.closest("[data-player-index]");if(b)chooseComparedPlayer(n,+b.dataset.playerIndex)})});document.getElementById("cl
+document.getElementById("closeProfile").onclick=()=>document.getElementById("profileModal").classList.remove("show");document.getElementById("compareBtn").onclick=()=>{fillComparisonSelects();document.getElementById("compareModal").classList.add("show")};document.getElementById("closeCompare").onclick=()=>document.getElementById("compareModal").classList.remove("show");[1,2].forEach(n=>{document.getElementById("compareSearch"+n).addEventListener("input",()=>{document.getElementById("comparePlayer"+n).value="";document.getElementById("comparisonResults").innerHTML="<div class=\"sectionNote\">Choose two different players to compare.</div>";showCompareSuggestions(n)});document.getElementById("compareSearch"+n).addEventListener("focus",()=>showCompareSuggestions(n));document.getElementById("compareSuggestions"+n).addEventListener("click",e=>{const b=e.target.closest("[data-player-index]");if(b)chooseComparedPlayer(n,+b.dataset.playerIndex)})});document.getElementById("closeArchive").onclick=()=>document.getElementById("archiveModal").classList.remove("show");document.getElementById("adminBtn").onclick=()=>{document.getElementById("adminModal").classList.add("show")};document.getElementById("closeAdmin").onclick=()=>document.getElementById("adminModal").classList.remove("show");
+document.getElementById("adminLogin").onclick=async()=>{if(!supabaseClient){alert("Supabase is not configured. Check supabase-config.js.");return}const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;if(!email||!password){alert("Enter your admin email and password.");return}const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){alert("Sign-in failed: "+error.message);return}adminSession=data.session;updateAuthUI();setCloudStatus("Signed in. Checking player and POTM cloud permissions…");try{await syncPlayersToCloud();try{await loadSiteStateFromCloud(true)}catch(stateErr){siteStateTableReady=false;setCloudStatus("Player sync is ready, but POTM state table needs the supplied SQL: "+stateErr.message);alert("Player sync is ready. Run the supplied SQL file in Supabase to enable cloud-synced POTM archive and baseline.");return}setCloudStatus("Connected · signed in as admin · player changes, Monthly award archive and baseline sync to Supabase.");alert("Signed in. Player data and POTM state can sync to Supabase.")}catch(e){setCloudStatus("Signed in, but database write permission is not ready: "+e.message);alert("Signed in, but write permission is not ready. Check the Supabase setup SQL and admin email.")}};
+document.getElementById("adminLogout").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();adminSession=null;updateAuthUI();setCloudStatus("Signed out. Public visitors can view data; editing is locked.")};
+handleImageUpload("fCardPhotoFile","cardPhoto");handleImageUpload("fPlayerPhotoFile","playerPhoto");
+async function uploadProfileImage(field,file){if(!adminSession){alert("Sign in as admin first.");return}const name=document.getElementById("profileName").textContent,p=players.find(x=>x.name===name);if(!p||!file)return;try{const data=await imageToDataURL(file);let url=data;if(supabaseClient){const path=`${encodeURIComponent(p.name).replace(/%/g,"_")}/${field}-${Date.now()}.jpg`,blob=await(await fetch(data)).blob(),up=await supabaseClient.storage.from("player-images").upload(path,blob,{contentType:"image/jpeg",upsert:true});if(up.error)throw new Error(up.error.message);url=supabaseClient.storage.from("player-images").getPublicUrl(path).data.publicUrl}p[field]=url;if(field==="cardPhoto")p.photo=url;save();render();showProfile(name);setCloudStatus("Photo saved to the player profile.")}catch(err){alert("Photo upload failed: "+err.message)}}
+document.getElementById("removeCardPhoto").onclick=()=>{const i=+document.getElementById("editPlayer").value;if(!players[i])return;players[i].cardPhoto="";players[i].photo="";save();render();document.getElementById("editPlayer").value=String(i);populateForm()};document.getElementById("removePlayerPhoto").onclick=()=>{const i=+document.getElementById("editPlayer").value;if(!players[i])return;players[i].playerPhoto="";save();render();document.getElementById("editPlayer").value=String(i);populateForm()};document.getElementById("editPlayer").addEventListener("change",populateForm);
+document.getElementById("savePlayer").onclick=()=>{if(!adminSession){alert("Sign in as admin first.");return}const i=+document.getElementById("editPlayer").value;if(!players[i])return;const name=document.getElementById("fName").value.trim();if(!name){alert("Enter a player name.");return}if(players.some((p,j)=>j!==i&&p.name.toLowerCase()===name.toLowerCase())){alert("A player with this name already exists.");return}const nums=["fMatches","fGoals","fAssists"].map(id=>Number(document.getElementById(id).value));if(nums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers.");return}const gkNums=["fShotsFaced","fGoalsSaved","fGoalsConceded","fCleanSheets","fPenaltiesFaced","fPenaltiesSaved"].map(id=>Number(document.getElementById(id).value));if(gkNums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers for goalkeeper stats.");return}const oldName=players[i].name;players[i]={...players[i],name,position:document.getElementById("fPosition").value||"",matches:nums[0],goals:nums[1],assists:nums[2],shotsFaced:gkNums[0],goalsSaved:gkNums[1],goalsConceded:gkNums[2],cleanSheets:gkNums[3],penaltiesFaced:gkNums[4],penaltiesSaved:gkNums[5],brace:activeAccount==="account_2"?Number(document.getElementById("fBrace").value)||0:players[i].brace||0,hatTrick:activeAccount==="account_2"?Number(document.getElementById("fHatTrick").value)||0:players[i].hatTrick||0,poker:activeAccount==="account_2"?Number(document.getElementById("fPoker").value)||0:players[i].poker||0,haul:activeAccount==="account_2"?Number(document.getElementById("fHaul").value)||0:players[i].haul||0,cardPhoto:players[i].cardPhoto||players[i].photo||"",playerPhoto:players[i].playerPhoto||"",photo:players[i].cardPhoto||players[i].photo||""};if(oldName!==name){baseline=baseline.map(b=>b.name===oldName?{...b,name}:b);archive=archive.map(a=>({...a,candidates:(a.candidates||[]).map(c=>c.name===oldName?{...c,name}:c),winners:(a.winners||[]).map(n=>n===oldName?name:n)}));saveArchive();saveBaseline()}save();fillEditor();chooseEditPlayer(i);render();alert("Player Stats Saved.")};
+document.getElementById("savePlayerName").onclick=()=>docu
