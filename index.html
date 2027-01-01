@@ -412,19 +412,48 @@ table{color:#1e293b!important}th{background:#f1f5f9!important;color:#64748b!impo
 .modal{background:#0f172a80!important}
 .adminNote,.sectionNote{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#64748b!important}
 .footerCredit,.foot{color:#64748b!important}
-/* ESD 4.0.0 — one shared Word Smart-style bottom navigation capsule */
-#mainTabs{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:min(520px,calc(100vw - 24px))!important;height:64px!important;min-height:64px!important;z-index:99999!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:3px!important;margin:0!important;padding:5px!important;box-sizing:border-box!important;border:1px solid rgba(226,232,240,.92)!important;border-radius:999px!important;background:rgba(255,255,255,.94)!important;box-shadow:0 8px 30px rgba(31,55,90,.13),inset 0 1px 0 rgba(255,255,255,.95)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important}
+/* ESD 4.0.0 — Word Smart-inspired shared navigation capsule */
+#mainTabs{
+  position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+  transform:translateX(-50%)!important;width:min(430px,calc(100vw - 24px))!important;
+  height:60px!important;min-height:60px!important;z-index:99999!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:4px!important;margin:0!important;padding:6px!important;
+  box-sizing:border-box!important;border:1px solid #e5e5ea!important;border-radius:18px!important;
+  background:rgba(255,255,255,.97)!important;
+  box-shadow:0 4px 20px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.03)!important;
+  backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
 #mainTabs::before,#mainTabs::after{display:none!important;content:none!important}
-#mainTabs button{appearance:none!important;-webkit-appearance:none!important;position:relative!important;display:flex!important;flex:initial!important;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;margin:0!important;padding:0 3px!important;box-sizing:border-box!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#7b8493!important;text-align:center!important;font-family:var(--sans)!important;font-size:10px!important;font-weight:650!important;line-height:1.1!important;letter-spacing:0!important;white-space:nowrap!important;box-shadow:none!important;transition:background .16s ease,color .16s ease!important}
-#mainTabs button .navIcon{display:inline-grid!important;place-items:center!important;flex:0 0 18px!important;width:18px!important;height:18px!important;font-size:17px!important;line-height:1!important;color:inherit!important}
-#mainTabs button .navLabel{display:inline-block!important;min-width:0!important;font-size:10px!important;line-height:1.1!important;font-weight:650!important;white-space:nowrap!important;color:inherit!important}
+#mainTabs button{
+  appearance:none!important;-webkit-appearance:none!important;position:relative!important;
+  display:flex!important;flex:initial!important;width:100%!important;min-width:0!important;
+  height:100%!important;min-height:0!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;gap:7px!important;
+  margin:0!important;padding:0 4px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:12px!important;background:transparent!important;
+  color:#64748b!important;text-align:center!important;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif!important;
+  font-size:11px!important;font-weight:600!important;line-height:1.1!important;
+  letter-spacing:0!important;white-space:nowrap!important;box-shadow:none!important;
+  transition:background .18s cubic-bezier(.16,1,.3,1),color .18s ease,transform .18s ease!important;
+}
+#mainTabs button .navIcon{display:inline-grid!important;place-items:center!important;flex:0 0 19px!important;width:19px!important;height:19px!important;font-size:18px!important;line-height:1!important;color:inherit!important}
+#mainTabs button .navLabel{display:inline-block!important;min-width:0!important;font-size:11px!important;line-height:1.1!important;font-weight:650!important;white-space:nowrap!important;color:inherit!important}
 #mainTabs button.active{background:#eaf2ff!important;color:#3978d6!important}
 #mainTabs button.active .navIcon{color:#3978d6!important}
-#mainTabs button:active{transform:scale(.97)!important}
+#mainTabs button:active{transform:scale(.96)!important;background:#eaf2ff!important}
 #mainTabs button.hidden{display:none!important}
+#mainTabs.account-two{width:min(190px,calc(100vw - 24px))!important;grid-template-columns:minmax(0,1fr)!important}
 .esdPage{animation:none!important}
-@media(max-width:780px){.wrap{padding:14px 12px 104px!important}.top{align-items:flex-start!important}.heroMain,.heroSide,.panel{padding:16px!important}#mainTabs{width:calc(100vw - 20px)!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;height:62px!important;min-height:62px!important;padding:5px!important;gap:2px!important}}
-@media(max-width:380px){#mainTabs button{gap:3px!important;padding:0 1px!important}#mainTabs button .navIcon{flex-basis:16px!important;width:16px!important;height:16px!important;font-size:15px!important}#mainTabs button .navLabel{font-size:9px!important}}
+@media(max-width:780px){
+  .wrap{padding:14px 12px 100px!important}.top{align-items:flex-start!important}
+  .heroMain,.heroSide,.panel{padding:16px!important}
+  #mainTabs{width:calc(100vw - 24px)!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;height:58px!important;min-height:58px!important;padding:5px!important;gap:3px!important}
+  #mainTabs.account-two{width:min(180px,calc(100vw - 24px))!important}
+}
+@media(max-width:380px){#mainTabs button{gap:4px!important;padding:0 2px!important}#mainTabs button .navIcon{flex-basis:17px!important;width:17px!important;height:17px!important;font-size:16px!important}#mainTabs button .navLabel{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){#mainTabs button{transition:none!important}}
 </style>
 </head><body><div class="wrap">
@@ -727,4 +756,4 @@ document.getElementById("adminLogout").onclick=async()=>{if(supabaseClient)await
 handleImageUpload("fCardPhotoFile","cardPhoto");handleImageUpload("fPlayerPhotoFile","playerPhoto");
 async function uploadProfileImage(field,file){if(!adminSession){alert("Sign in as admin first.");return}const name=document.getElementById("profileName").textContent,p=players.find(x=>x.name===name);if(!p||!file)return;try{const data=await imageToDataURL(file);let url=data;if(supabaseClient){const path=`${encodeURIComponent(p.name).replace(/%/g,"_")}/${field}-${Date.now()}.jpg`,blob=await(await fetch(data)).blob(),up=await supabaseClient.storage.from("player-images").upload(path,blob,{contentType:"image/jpeg",upsert:true});if(up.error)throw new Error(up.error.message);url=supabaseClient.storage.from("player-images").getPublicUrl(path).data.publicUrl}p[field]=url;if(field==="cardPhoto")p.photo=url;save();render();showProfile(name);setCloudStatus("Photo saved to the player profile.")}catch(err){alert("Photo upload failed: "+err.message)}}
 document.getElementById("removeCardPhoto").onclick=()=>{const i=+document.getElementById("editPlayer").value;if(!players[i])return;players[i].cardPhoto="";players[i].photo="";save();render();document.getElementById("editPlayer").value=String(i);populateForm()};document.getElementById("removePlayerPhoto").onclick=()=>{const i=+document.getElementById("editPlayer").value;if(!players[i])return;players[i].playerPhoto="";save();render();document.getElementById("editPlayer").value=String(i);populateForm()};document.getElementById("editPlayer").addEventListener("change",populateForm);
-document.getElementById("savePlayer").onclick=()=>{if(!adminSession){alert("Sign in as admin first.");return}const i=+document.getElementById("editPlayer").value;if(!players[i])return;const name=document.getElementById("fName").value.trim();if(!name){alert("Enter a player name.");return}if(players.some((p,j)=>j!==i&&p.name.toLowerCase()===name.toLowerCase())){alert("A player with this name already exists.");return}const nums=["fMatches","fGoals","fAssists"].map(id=>Number(document.getElementById(id).value));if(nums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers.");return}const gkNums=["fShotsFaced","fGoalsSaved","fGoalsConceded","fCleanSheets","fPenaltiesFaced","fPenaltiesSaved"].map(id=>Number(document.getElementById(id).value));if(gkNums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers for goalkeeper stats.");return}const oldName=players[i].name;players[i]={...players[i],name,position:document.getElementById("fPosition").value||"",matches:nums[0],goals:nums[1],assists:nums[2],shotsFaced:gkNums[0],goalsSaved:gkNums[1],goalsConceded:gkNums[2],cleanSheets:gkNums[3],penaltiesFaced:gkNums[4],penaltiesSaved:gkNums[5],brace:activeAccount==="account_2"?Number(document.getElementById("fBrace").value)||0:players[i].brace||0,hatTrick:activeAccount==="account_2"?Number(document.getElementById("fHatTrick").value)||0:players[i].hatTrick||0,poker:activeAccount==="account_2"?Number(document.getElementById("fPoker").value)||0:players[i].poker||0,haul:activeAccount==="account_2"?Number(document.getElementById("fHaul").value)||0:players[i].haul||0,cardPhoto:players[i].cardPhoto||players[i].photo||"",playerPhoto:players[i].playerPhoto||"",photo:players[i].car
+document.getElementById("savePlayer").onclick=()=>{if(!adminSession){alert("Sign in as admin first.");return}const i=+document.getElementById("editPlayer").value;if(!players[i])return;const name=document.getElementById("fName").value.trim();if(!name){alert("Enter a player name.");return}if(players.some((p,j)=>j!==i&&p.name.toLowerCase()===name.toLowerCase())){alert("A player with this name already exists.");return}const nums=["fMatches","fGoals","fAssists"].map(id=>Number(document.getElementById(id).value));if(nums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers.");return}const gkNums=["fShotsFaced","fGoalsSaved","fGoalsConceded","fCleanSheets","fPenaltiesFaced","fPenaltiesSaved"].map(id=>Number(document.getElementById(id).value));if(gkNums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers for goalkeeper stats.");return}const oldName=players[i].name;players[i]={...players[i],name,position:document.getElementById("fPosition").value||"",matches:nums[0],goals:nums[1],assists:nums[2],shotsFaced:gkNums[0],goalsSaved:gkNums[1],goalsConceded:gkNums[2],cleanSheets:gkNums[3],penaltiesFaced:gkNums[4],penaltiesSaved:gkNums[5],brace:activeAccount==="account_2"?Number(document.getElementById("fBrace").value)||0:players[i].brace||0,hatTrick:activeAccount==="account_2"?Number(document.getElementById("fHatTrick").value)||0:players[i].hatTr
