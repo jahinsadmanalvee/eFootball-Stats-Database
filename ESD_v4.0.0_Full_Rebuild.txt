@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2f2f7"><title>eFootball Stats Database — Player Statistics</title><meta name="application-version" content="4.0.0">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+
+
+
+
+
+<style id="esd-v4-rebuilt-design">
+:root{
+  color-scheme:light;
+  --bg:#f4f7fb;--surface:#fff;--surface-soft:#f8fbff;--surface-blue:#eaf2ff;
+  --line:#e3eaf3;--line-strong:#d5e0ed;--text:#0f172a;--muted:#64748b;
+  --blue:#3978d6;--blue-dark:#245da9;--blue-soft:#eaf2ff;--gold:#b8892e;
+  --danger:#c24141;--shadow:0 8px 24px rgba(15,23,42,.045);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}
+.wrap{width:min(1180px,100% - 36px);margin:0 auto;padding:22px 0 118px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px;padding:5px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brandMark{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;border-radius:14px;background:#dceaff;color:#245da9;font-size:15px;font-weight:900;letter-spacing:-.5px}
+.brand h1{margin:0;color:#0f172a;font-size:20px;line-height:1.2;font-weight:850;letter-spacing:-.45px}
+.brand p{margin:4px 0 0;color:#7b8ba1;font-size:9px;letter-spacing:1.25px;font-weight:750}
+.actions,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:8px 13px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:#334155;font-weight:700;font-size:12px;line-height:1.2;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.btn:hover{border-color:#b8cbea;background:#f8fbff}.btn:active{transform:translateY(1px)}
+.btn.primary{border-color:var(--blue);background:var(--blue);color:#fff}.btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.gold{border-color:#eadbb8;background:#fffaf0;color:#8a651f}.btn.gold:hover{background:#fff4dc}
+.btn.close{width:34px;min-width:34px;height:34px;padding:0;font-size:15px}
+.hidden{display:none!important}
+#mainTabs{position:fixed;z-index:50;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:5px;width:min(610px,calc(100vw - 30px));min-height:64px;padding:7px;border:1px solid #e0e8f2;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 10px 32px rgba(15,23,42,.12);backdrop-filter:blur(14px)}
+#mainTabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:48px;padding:5px 4px;border:1px solid transparent;border-radius:12px;background:transparent;color:#718096;font-size:11px;font-weight:700;line-height:1.1;transition:background .15s,color .15s}
+#mainTabs button .navIcon{display:inline-grid;place-items:center;width:19px;height:19px;font-size:18px;line-height:1;color:inherit}
+#mainTabs button .navLabel{display:block;max-width:100%;font-size:10px;line-height:1.1;text-align:center;white-space:normal;color:inherit}
+#mainTabs button.active{border-color:#d8e7fb;background:#eaf2ff;color:#2868c4}
+#mainTabs button:active{transform:scale(.97)}#mainTabs.account-two{width:min(180px,calc(100vw - 30px));grid-template-columns:1fr}
+.hero{display:block;margin:0 0 20px}
+.heroMain{position:relative;overflow:hidden;min-height:132px;display:flex;align-items:center;padding:25px 30px;border:1px solid #d4e5fb;border-radius:20px;background:#dceaff;color:#0f172a}
+.heroMain:after{content:"";position:absolute;right:35px;top:50%;width:145px;height:145px;transform:translateY(-50%);border:22px solid rgba(57,120,214,.08);border-radius:50%;pointer-events:none}
+.heroTagline{position:relative;z-index:1;margin:0;color:#0f172a;font-size:clamp(23px,4vw,34px);line-height:1.12;letter-spacing:-1px;font-weight:850}
+.panel{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);color:var(--text)}
+.panelHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.panel h2,.toolbar h2{margin:0;color:var(--text);font-size:18px;line-height:1.3;font-weight:800;letter-spacing:-.3px}
+.eyebrow{color:#7790b0;font-size:9px;line-height:1.3;font-weight:850;letter-spacing:1.5px}
+.accountTabs{display:flex;align-items:center;gap:5px;width:max-content;margin:0 0 14px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.accountTabs button{padding:7px 13px;border:0;border-radius:8px;background:transparent;color:#64748b;font-size:12px;font-weight:750}
+.accountTabs button.active{background:var(--blue-soft);color:var(--blue)}
+#spotlightSection{padding:18px 20px}
+.spotlightGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.spotlightCard{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 12px;border:1px solid #e8edf4;border-radius:13px;background:#fff;color:var(--text)}
+.spotlightRank{flex:0 0 18px;color:#94a3b8;font-size:12px;font-weight:850}
+.avatar{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;overflow:hidden;border-radius:11px;background:#e8f0fb;color:#37679f;font-size:12px;font-weight:850}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.spotName{overflow:hidden;color:#1e293b;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.spotMeta{margin-top:2px;color:#94a3b8;font-size:10px}.spotGoals{margin-left:auto;text-align:right;color:#245da9;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}.spotGoals small{display:block;color:#94a3b8;font-size:8px;letter-spacing:.8px}
+.countryMark,.awardCountry{color:#718096;font-size:10px}.countryFlagImage{width:15px;height:11px;object-fit:cover;vertical-align:-1px;border-radius:2px}
+.exploreTitle{margin:26px 0 8px;color:#0f172a;font-size:20px;font-weight:850;letter-spacing:-.45px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}
+.nav button{padding:8px 12px;border:1px solid #dce6f2;border-radius:999px;background:#fff;color:#61738c;font-size:11px;font-weight:750;transition:.15s}
+.nav button.active{border-color:#c8dcf7;background:#eaf2ff;color:#2868c4}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.toolbar h2{font-size:17px}.toolbar h2 span{font-size:11px!important;color:#94a3b8!important;font-weight:600!important}
+.filters{justify-content:flex-end}.field{width:100%;min-width:0;min-height:38px;padding:8px 10px;border:1px solid #dce5ef;border-radius:10px;outline:none;background:#fff;color:#1e293b;font-size:12px}
+.field::placeholder{color:#9aa8b8}.field:focus{border-color:#8fb5e8;box-shadow:0 0 0 3px rgba(57,120,214,.09)}
+.filters>.field{width:auto;min-width:115px}.filters input#search{width:190px}.countrySelect{position:relative;min-width:155px}.countrySelect .field{padding-right:34px}.countrySelectToggle{position:absolute;right:4px;top:4px;width:30px;height:30px;border:0;border-radius:7px;background:transparent;color:#64748b}
+.countrySelectMenu{display:none;position:absolute;z-index:20;top:calc(100% + 5px);left:0;right:0;max-height:230px;overflow:auto;padding:5px;border:1px solid var(--line-strong);border-radius:11px;background:#fff;box-shadow:0 12px 28px rgba(15,23,42,.13)}
+.countrySelectMenu.show{display:block}.countrySelectOption{display:flex;align-items:center;gap:8px;width:100%;padding:8px;border:0;border-radius:7px;background:#fff;color:#334155;text-align:left;font-size:12px}.countrySelectOption:hover{background:#f1f6fd}.countrySelectEmpty{padding:9px;color:#94a3b8;font-size:11px}
+.tableWrap{width:100%;max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:790px;background:#fff;color:#334155}
+th,td{padding:9px 10px;border-bottom:1px solid #edf1f6;text-align:center;vertical-align:middle;white-space:nowrap;font-size:11px}
+th{position:sticky;top:0;z-index:1;background:#f1f6fd;color:#55749b;font-size:9px;font-weight:850;letter-spacing:.45px;text-transform:uppercase}
+th:first-child,td:first-child{text-align:center}th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:nth-child(even) td{background:#fbfdff}tbody tr:hover td{background:#f2f7ff}tbody tr:last-child td{border-bottom:0}
+.playerCell{display:flex;align-items:center;gap:9px;min-width:165px}.playerCell .avatar{width:33px;height:33px;flex-basis:33px;border-radius:9px}.playerMeta{display:grid;gap:2px;min-width:0}.playerName{color:#1e293b;font-size:11px;font-weight:800}.rank{color:#94a3b8;font-size:10px}.num{color:#475569;font-variant-numeric:tabular-nums;font-weight:650}.highlight{color:#2868c4!important;font-weight:850}.viewBtn{padding:5px 9px;border:1px solid #d6e5f8;border-radius:8px;background:#f4f8ff;color:#2868c4;font-size:10px;font-weight:800}
+.empty{padding:25px;text-align:center;color:#94a3b8;font-size:12px}.sectionNote{margin:10px 0;padding:14px 15px;border:1px dashed #d7e2ef;border-radius:12px;background:#f8fbff;color:#75859a;font-size:12px}
+#goalkeeperNote table{min-width:1300px}#goalkeeperNote th{white-space:normal;min-width:68px}#goalkeeperNote td{padding:8px 7px}
+.esdPage{display:none;min-height:45vh}.esdPage.active{display:block;animation:pageIn .18s ease-out}@keyframes pageIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+#pageMilestone>.toolbar{margin-top:0}.milestoneComposer{display:none;margin:12px 0 20px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}.milestoneComposer h3{margin:3px 0;color:#1e293b;font-size:16px}
+.milestoneForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.milestoneForm label{display:grid;gap:5px;color:#64748b;font-size:11px;font-weight:700}.milestoneForm .full{grid-column:1/-1}.milestoneForm textarea{min-height:100px;resize:vertical}
+.milestoneFeed{display:grid;gap:11px}.milestoneCard{display:grid;grid-template-columns:82px minmax(0,1fr);gap:15px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:var(--shadow)}.milestonePhoto{display:grid;place-items:center;width:82px;height:82px;overflow:hidden;border-radius:13px;background:#eaf2ff;color:#3978d6;font-size:18px;font-weight:850}.milestonePhoto img{width:100%;height:100%;object-fit:cover}.milestoneDate{color:#8b9bb0;font-size:10px;font-weight:750}.milestoneMeta{margin-top:3px;color:#3978d6;font-size:10px;font-weight:800}.milestoneCard h3{margin:4px 0;color:#1e293b;font-size:16px}.milestoneCard p{margin:5px 0 0;color:#64748b;font-size:12px;white-space:pre-wrap}.milestoneActions{display:flex;gap:7px;margin-top:12px}
+#pageComparison .dialog{width:100%;max-width:none;max-height:none;overflow:visible;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}#pageComparison .dialogHead{margin-bottom:14px}#pageComparison .dialogHead h2{font-size:20px}#pageComparison .dialogHead p{color:#8190a3!important;font-size:12px}
+#pageComparison .adminForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#pageComparison .adminForm label{position:relative;display:grid;gap:6px;color:#64748b;font-size:11px;font-weight:750}
+.suggestions{display:none;position:absolute;z-index:15;top:100%;left:0;right:0;max-height:230px;overflow:auto;padding:5px;border:1px solid var(--line-strong);border-radius:11px;background:#fff;box-shadow:0 12px 28px rgba(15,23,42,.12)}.suggestions button{display:block;width:100%;padding:9px;border:0;border-radius:7px;background:#fff;color:#334155;text-align:left;font-size:12px}.suggestions button:hover{background:#f1f6fd}
+.comparisonTable{min-width:520px}.comparePlayerHead{display:grid;justify-items:center;gap:5px;white-space:normal}.comparePlayerHead .avatar{width:42px;height:42px}.comparePlayerHead strong{color:#1e293b;font-size:11px}.comparisonTable td:first-child{font-weight:750;color:#64748b}
+#pageAwards .panel{padding:19px}.monthlyAwardsTitle{font-size:19px!important}
+.majorAwardGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.awardPanel,.specialAwardPanel{min-width:0;padding:15px;border:1px solid #e5eaf1;border-radius:14px;background:#fff;color:#1e293b}
+.awardPanel h3,.specialAwardPanel h3{margin:0 0 4px;color:#1e293b;font-size:14px;font-weight:850;letter-spacing:-.15px}
+.awardSub{margin-bottom:12px;color:#8b9bb0;font-size:10px;font-weight:650}
+.awardWinner{display:block;margin:0;padding:0;border:0;background:transparent}
+.awardWinnerIdentity{display:grid;gap:7px;margin:9px 0}.awardIdentityRow{display:flex;align-items:center;gap:9px;min-width:0}.awardIdentityPhoto{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;overflow:hidden;border-radius:10px;background:#edf3fb;color:#3978d6;font-size:10px;font-weight:850}.awardIdentityPhoto img{width:100%;height:100%;object-fit:cover}.awardPlayerIdentity{display:grid;gap:1px;min-width:0}.awardPlayerIdentity strong{color:#1e293b;font-size:11px;font-weight:800}.awardCountry{font-size:9px}
+.winnerStats{margin:8px 0 11px;color:#718096;font-size:10px;line-height:1.55}.pill{display:inline-flex;align-items:center;min-height:21px;padding:4px 8px;border:1px solid #dce8f8;border-radius:999px;background:#f3f8ff;color:#4775ad;font-size:9px;font-weight:850;letter-spacing:.35px}
+.awardCardAction{width:100%;min-height:34px;margin-top:2px;font-size:10px}
+.awardInlineSlot{margin-top:10px;padding-top:10px;border-top:1px solid #edf1f6}.awardInlineHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.awardInlineHead h3{margin:0;color:#334155;font-size:11px;font-weight:800}.awardInlineHead .btn{min-height:28px;padding:5px 9px;font-size:9px}
+.awardTableWrap{border:0;border-radius:0;box-shadow:none;background:transparent}.awardTable{width:100%;min-width:430px;table-layout:auto}.awardTable th{position:static;padding:6px 7px;font-size:9px}.awardTable td{padding:6px 7px;font-size:10px}.awardTable td:nth-child(2){min-width:140px;text-align:left;white-space:normal}.awardTable .awardIdentityPhoto{width:27px;height:27px;flex-basis:27px;border-radius:8px}.awardTable .awardPlayerIdentity strong{font-size:10px}.sortHint{margin:8px 0 0;color:#8a98aa;font-size:9px;line-height:1.45}
+.awardNoRecord{padding:10px;border:1px dashed #dce5ef;border-radius:9px;background:#fafcff;color:#94a3b8;font-size:10px}
+#otherPotmSection{margin-top:15px}.specialAwardGrid{display:grid;grid-template-columns:1fr;gap:9px}.specialAwardPanel{padding:13px 15px;border-radius:12px}.specialAwardPanel h3{margin-bottom:7px;font-size:13px}.specialAwardPanel .awardWinnerIdentity{margin:7px 0}.specialAwardPanel .awardCardAction{width:auto;min-width:125px;margin:5px 0 0}.specialAwardPanel .winnerStats{margin:5px 0 8px}.specialAwardPanel .awardInlineSlot{margin-top:10px;padding-top:10px}
+.awardArchiveLink{display:flex;justify-content:flex-end;margin:14px 0 0}
+#pageArchive .archiveBack{margin:0 0 13px}.archiveGrid{display:grid;grid-template-columns:1fr;gap:8px}.archiveCard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.archiveCard h3{grid-column:1/-1;margin:0;color:#334155;font-size:12px}.archiveWinner{display:flex;align-items:center;gap:9px;min-width:0}.archiveWinner .awardWinnerIdentity{margin:0}.archiveWinner small{display:block;margin-top:3px;color:#8b9bb0;font-size:9px}.archiveCard button{grid-column:2;grid-row:2;min-height:31px;padding:6px 10px;font-size:10px}
+.footerCredit{margin:35px 0 0;padding:16px 0 5px;border-top:1px solid #e6ebf2;text-align:center}.footerCredit .dev{color:#3978d6;font-size:11px;font-weight:800}.footerCredit .rights,.footerCredit .site{margin-top:3px;color:#9aa7b7;font-size:9px}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48);backdrop-filter:blur(3px)}.modal.show{display:flex}.dialog{width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;padding:21px;border:1px solid #e3eaf3;border-radius:18px;background:#fff;color:#1e293b;box-shadow:0 24px 80px rgba(15,23,42,.2)}.dialogHead{display:flex;align-items:center;gap:13px;margin-bottom:13px}.dialogHead h2{margin:0;color:#17243a;font-size:20px}.dialogHead p{color:#8492a5}.profileHead{display:flex;align-items:center;gap:12px;min-width:0}.profileHeadPhoto{display:grid;place-items:center;width:58px;height:58px;overflow:hidden;border-radius:15px;background:#eaf2ff;color:#3978d6;font-weight:900}.profileHeadPhoto img{width:100%;height:100%;object-fit:cover}.profileHeadCopy{min-width:0}.profileCountryLine{margin:8px 0 14px;color:#718096;font-size:11px}.profileAwardsSection{margin:12px 0}.profileAwardsCard{padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.profileAwardsCard h3,.profileSectionTitle{margin:0 0 9px;color:#334155;font-size:13px}.profileAwardsTable{width:100%;min-width:0}.profileAwardsTable th,.profileAwardsTable td{padding:7px 8px}.profileAwardLink{padding:0;border:0;background:none;color:#3978d6;font-size:11px;font-weight:750}.profileAwardLink.special{color:#64748b}.profileAwardsEmpty{color:#94a3b8;font-size:11px}.detailGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.detail{padding:11px;border:1px solid #e8edf4;border-radius:11px;background:#f9fbfe}.detail small{display:block;color:#8291a4;font-size:9px}.detail strong{display:block;margin-top:3px;color:#1e293b;font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}.profilePhotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.profilePhotoCard{min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.profilePhotoCard h3{margin:0 0 8px;color:#718096;font-size:10px}.profilePhotoCard img{display:block;width:100%;height:190px;object-fit:contain;border-radius:8px;background:#f7f9fc}.profilePhotoPlaceholder{display:grid;place-items:center;min-height:130px;padding:12px;border:1px dashed var(--line-strong);border-radius:9px;color:#94a3b8;text-align:center;font-size:11px}
+.adminNote{margin:10px 0;padding:10px 12px;border:1px solid #dce8f8;border-radius:10px;background:#f5f9ff;color:#55749b;font-size:11px}
+.adminForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.adminForm label{display:grid;align-content:start;gap:5px;color:#64748b;font-size:11px;font-weight:700}.adminForm .field{width:100%}
+.adminSectionBox{margin-top:15px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#fbfdff}.adminSectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px}.adminSectionHead h3{margin:4px 0;color:#334155;font-size:14px}.profileUploadGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.imageControl{display:grid;gap:8px;min-width:0;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff}.imageControl strong{color:#64748b;font-size:11px}.preview{display:block;max-width:100%;max-height:180px;object-fit:contain;border-radius:8px}.previewPlaceholder{display:grid;place-items:center;min-height:95px;border:1px dashed var(--line-strong);border-radius:8px;color:#9aa8b8;font-size:10px}.imageButtons{display:flex;gap:6px;flex-wrap:wrap}.imageButtons .btn{font-size:10px}.adminForm input[type=file]{font-size:10px}
+#account2Fields,#gkFields{align-content:start}.adminSectionBox .actions{margin-top:13px}.adminSectionBox .actions .btn{min-width:100px}
+.awardWorkflowPreview{margin-top:15px;padding:14px;border:1px solid #e4eaf2;border-radius:13px;background:#fff}.awardWorkflowHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.awardWorkflowHead h3{color:#1e293b;font-size:15px}.awardWorkflowGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.awardWorkflowCard{min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fbfdff}.awardWorkflowCard h4{margin:0 0 8px;color:#334155;font-size:12px}.awardNomineeList{display:grid;gap:6px}.awardNomineeRow{display:flex;align-items:center;gap:7px}.awardNomineeRank{color:#94a3b8;font-size:10px}.awardWorkflowEmpty{padding:8px;color:#94a3b8;font-size:10px}.awardWorkflowActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+@media(min-width:900px){.wrap{padding-top:26px}.top{margin-bottom:24px}.heroMain{min-height:145px}.panel{padding:22px}#pageStats .toolbar{align-items:flex-end}}
+@media(max-width:760px){.wrap{width:calc(100% - 24px);padding-top:14px;padding-bottom:112px}.top{margin-bottom:15px}.brandMark{width:40px;height:40px;flex-basis:40px}.brand h1{font-size:17px}.brand p{font-size:8px}.heroMain{min-height:116px;padding:21px 20px}.heroMain:after{right:4px;width:110px;height:110px;border-width:17px}.panel{padding:15px;margin:13px 0}.spotlightGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.spotlightCard{padding:9px}.spotGoals{font-size:17px}.toolbar{align-items:flex-start}.filters{width:100%;justify-content:flex-start}.filters>.field,.filters input#search{flex:1 1 145px;width:auto}.countrySelect{flex:1 1 145px}.majorAwardGrid{grid-template-columns:1fr}.majorAwardGrid .awardPanel{padding:14px}.majorAwardGrid .awardCardAction{width:auto;min-width:130px}.archiveCard{grid-template-columns:minmax(0,1fr) auto}.detailGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wrap{width:calc(100% - 20px)}.brand h1{font-size:15px}.brand p{letter-spacing:.8px;font-size:7px}.actions .btn{min-height:34px;padding:7px 9px;font-size:10px}.heroMain{min-height:105px;padding:18px}.heroTagline{font-size:23px}.panelHead{margin-bottom:10px}.panel h2,.toolbar h2{font-size:16px}.spotlightGrid{grid-template-columns:1fr;gap:7px}.spotlightCard{padding:8px 10px}.spotlightCard .avatar{width:33px;height:33px;flex-basis:33px}.exploreTitle{font-size:18px;margin-top:22px}.nav{gap:5px}.nav button{padding:7px 9px;font-size:10px}.filters>.field,.filters input#search{flex-basis:calc(50% - 5px);min-width:0}.tableWrap{border-radius:11px}table{min-width:760px}th,td{padding:8px 8px;font-size:10px}.milestoneForm,.adminForm{grid-template-columns:1fr}.milestoneForm .full{grid-column:auto}.milestoneCard{grid-template-columns:58px minmax(0,1fr);gap:11px;padding:12px}.milestonePhoto{width:58px;height:58px;border-radius:10px}.milestoneCard h3{font-size:14px}.milestoneCard p{font-size:11px}.majorAwardGrid{gap:8px}.specialAwardPanel{padding:12px}.awardInlineHead h3{font-size:10px}.awardTable{min-width:390px}.awardTable th,.awardTable td{padding:5px 6px;font-size:9px}.awardTable td:nth-child(2){min-width:125px}.archiveCard{padding:10px;gap:8px}.archiveCard h3{font-size:11px}.archiveCard button{min-width:95px;padding:5px 7px}.profilePhotos,.profileUploadGrid{grid-template-columns:1fr}.detailGrid{gap:6px}.detail{padding:9px}.detail strong{font-size:16px}.dialog{padding:15px;border-radius:15px}.awardWorkflowGrid{grid-template-columns:1fr}#pageComparison .dialog{padding:14px}#pageComparison .adminForm{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+.siteMain{display:block;min-width:0}
+.pageIntro{margin:0 0 14px;padding:2px 1px}
+.pageIntro h2{margin:4px 0 2px;color:#0f172a;font-size:23px;line-height:1.2;font-weight:850;letter-spacing:-.6px}
+.pageIntro p{margin:0;color:#8190a3;font-size:11px}
+.archiveIntro{margin-top:2px}
+</style>
+</head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="brandMark" aria-hidden="true">ESD</div><div><h1>eFootball Stats Database</h1><p>PLAYER STATISTICS · RANKINGS · AWARDS</p></div></div><div class="actions"><button class="btn gold hidden" id="compareBtn" type="button">Compare Players</button><button class="btn primary" id="adminBtn" type="button">Admin Login</button></div></header>
+<nav id="mainTabs" aria-label="Main navigation">
+<button class="active" data-page="stats" type="button"><span class="navIcon ti ti-chart-bar" aria-hidden="true"></span><span class="navLabel">Stats</span></button>
+<button data-page="milestone" type="button"><span class="navIcon ti ti-flag" aria-hidden="true"></span><span class="navLabel">Milestone</span></button>
+<button data-page="comparison" type="button"><span class="navIcon ti ti-arrows-left-right" aria-hidden="true"></span><span class="navLabel">Player Comparison</span></button>
+<button data-page="awards" type="button"><span class="navIcon ti ti-trophy" aria-hidden="true"></span><span class="navLabel">Awards</span></button>
+</nav>
+<main class="siteMain" id="mainContent">
+<section id="pageStats" class="esdPage active">
+<div class="accountTabs" id="accountTabs"><button class="active" data-account="account_1">Account 1</button><button data-account="account_2">Account 2</button></div>
+<section class="hero"><div class="heroMain"><h2 class="heroTagline">Every Position Matters<br>Every Contribution Counts</h2></div></section><section class="panel" id="spotlightSection"><div class="panelHead"><div><div class="eyebrow">LEADERBOARD SPOTLIGHT</div><h2 style="margin:4px 0">Top 3 Goal Scorers</h2></div></div><div class="spotlightGrid" id="spotlight"></div><div class="panelHead" style="margin-top:18px"><div><h2 style="margin:4px 0">Top 3 Assist Providers</h2></div></div><div class="spotlightGrid" id="assistSpotlight"></div></section>
+
+<h2 class="exploreTitle">Explore Player Stats</h2>
+<div class="nav" id="sectionNav"></div>
+<section id="leaderboardSection"><div class="toolbar"><h2 id="leaderboardTitle">Strikers/Second Strikers <span id="countLabel" style="color:var(--muted);font-size:13px;font-weight:500"></span></h2><div class="filters"><input id="search" class="field" placeholder="Search player name…"><select id="sortBy" class="field" aria-label="Sort players"></select><select id="sortDir" class="field" aria-label="Sort direction"><option value="desc">Descending</option><option value="asc">Ascending</option></select>
+<div class="countrySelect" id="countryFilterSelect"><input id="countryFilter" class="field" placeholder="Filter by country…" autocomplete="off" aria-label="Filter by country" aria-expanded="false"><button class="countrySelectToggle" type="button" aria-label="Show countries">▾</button><div class="countrySelectMenu" id="countryFilterMenu" role="listbox"></div></div>
+<button class="btn" id="clearCountryFilter" type="button">Clear Country</button></div></div><div id="goalkeeperNote" class="hidden"><div class="tableWrap"><table style="min-width:1450px"><thead><tr><th>Sr No.</th><th>Name</th><th>Matches Played</th><th>Shots Faced</th><th>Saved</th><th>Goals Conceded</th><th>Save %</th><th>Goals Concede %</th><th>Clean Sheets</th><th>Clean Sheet %</th><th>Shots Faced per Match</th><th>Saved per Match</th><th>Goals Conceded per Match</th><th>Penalties Faced (Including Shootouts)</th><th>Penalties Saved</th><th>Penalty Save %</th><th>Profile</th></tr></thead><tbody id="gkTbody"></tbody></table><div id="gkEmpty" class="empty hidden">No goalkeepers match your search.</div></div></div><div class="tableWrap" id="tableContainer"><table><thead><tr><th>#</th><th>Player</th><th>Matches</th><th>Goals</th><th>Assists</th><th>Goal Contributions</th><th>Goal Ratio</th><th>Assist Ratio</th><th>Goal Contribution Ratio</th><th>Profile</th></tr></thead><tbody id="tbody"></tbody></table><div id="empty" class="empty hidden">No players match your search.</div></div></section>
+</section>
+<section id="pageMilestone" class="esdPage"><div class="toolbar"><h2>Milestones</h2><span class="sortHint">Player achievements and important moments</span></div>
+<div class="milestoneComposer" id="milestoneComposer"><div class="panelHead"><div><div class="eyebrow">ADMIN EDIT</div><h3 style="margin:4px 0">Publish a Milestone</h3></div></div><form id="milestoneForm" class="milestoneForm"><label class="full">Player<select class="field" id="milestonePlayer" required><option value="">Select a player</option></select></label><label>Milestone Title<input class="field" id="milestoneTitle" maxlength="140" required placeholder="Enter milestone title"></label><label>Date<input class="field" id="milestoneDate" type="date" required></label><label class="full">Description<textarea class="field" id="milestoneDescription" maxlength="5000" required placeholder="Write the milestone details..."></textarea></label><div class="actions full"><button class="btn primary" id="milestoneSave" type="submit">Publish Milestone</button><button class="btn hidden" id="milestoneCancel" type="button">Cancel Edit</button></div><input type="hidden" id="milestoneEditId"></form></div>
+<div id="milestoneFeed" class="milestoneFeed"><div class="sectionNote">Loading milestones…</div></div></section>
+<section id="pageComparison" class="esdPage"></section>
+<section id="pageAwards" class="esdPage">
+<div class="pageIntro"><div class="eyebrow">RECOGNITION &amp; HONOURS</div><h2>Awards</h2><p>Monthly winners, rankings and award history</p></div>
+<section class="panel" id="potmSection"><div class="panelHead"><div><h2 class="monthlyAwardsTitle">Monthly Awards</h2></div></div><div id="currentPotm"><div class="sectionNote">No award record yet.</div></div></section>
+<section class="panel" id="otherPotmSection"><div class="panelHead"><div><h2 class="monthlyAwardsTitle">Other Monthly Awards</h2></div></div><div id="otherPotm"></div></section>
+<div id="awardInlineDetails"></div>
+<div class="awardArchiveLink"><button class="btn gold" id="openAwardsArchive" type="button">Awards Archive ↗</button></div>
+</section>
+<section id="pageArchive" class="esdPage"><div class="pageIntro archiveIntro"><div class="eyebrow">PAST WINNERS</div><h2>Awards Archive</h2><p>Browse monthly award results and nominee tables</p></div><button class="btn archiveBack" id="backToAwards" type="button">← Back to Awards</button>
+<section class="panel" id="potmArchiveSection"><div class="panelHead"><div><h2 class="monthlyAwardsTitle">Monthly Winners Archive</h2><span id="archiveCount" style="color:var(--muted);font-size:12px"></span></div></div><div id="potmArchive" class="archiveGrid"></div></section></section>
+<footer class="footerCredit"><div class="dev">Developed by: Jahin Sadman Alvee</div><div class="rights">© 2026 · All rights reserved.</div><div class="site">eFootball Stats Database (Version 4.0.0)</div></footer>
+</main></div>
+<div class="modal" id="profileModal"><div class="dialog"><div class="dialogHead"><div class="profileHead"><div class="profileHeadPhoto" id="profileAvatar">ES</div><div class="profileHeadCopy"><h2 id="profileName">Player</h2></div></div><button class="btn close" id="closeProfile">✕</button></div><div id="profileCountry" class="profileCountryLine"></div><div id="profileAwards" class="profileAwardsSection"></div><div id="profileRecent"></div><h3 class="profileSectionTitle">Total Stats</h3><div class="detailGrid" id="profileStats"></div><div class="profilePhotos profileCardPhotoOnly"><section class="profilePhotoCard"><h3>PLAYER CARD PHOTO</h3><div id="profileCardImage"></div></section></div></div></div>
+<div class="modal" id="compareModal"><div class="dialog"><div class="dialogHead"><div><div class="eyebrow">HEAD-TO-HEAD</div><h2 style="margin:4px 0 0">Player Comparison</h2><p style="margin:4px 0;color:var(--muted)">Compare matching stat types side by side.</p></div><button class="btn close" id="closeCompare">✕</button></div><div class="adminForm" style="margin-top:16px"><label>Player 1<input class="field compareSearch" id="compareSearch1" placeholder="Type player name…" autocomplete="off"><input type="hidden" id="comparePlayer1" value=""><div class="suggestions" id="compareSuggestions1"></div></label><label>Player 2<input class="field compareSearch" id="compareSearch2" placeholder="Type player name…" autocomplete="off"><input type="hidden" id="comparePlayer2" value=""><div class="suggestions" id="compareSuggestions2"></div></label></div><div id="comparisonResults" style="margin-top:18px"><div class="sectionNote">Choose two players to compare their overall statistics.</div></div></div></div>
+
+<div class="modal" id="archiveModal"><div class="dialog"><div class="dialogHead"><div><div class="eyebrow">MONTHLY AWARD</div><h2 id="archiveModalTitle">Month POTM</h2></div><button class="btn close" id="closeArchive">✕</button></div><div id="archiveModalBody"></div></div></div>
+<div class="modal" id="adminModal"><div class="dialog"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div class="eyebrow">LOCAL ADMIN</div><h2 style="margin:4px 0 0">Edit player data</h2></div><button class="btn" id="closeAdmin">✕</button></div><div class="adminNote" id="cloudStatus">Connecting to Supabase…</div><div class="adminForm" style="margin-top:12px"><label>Admin email<input class="field" id="adminEmail" type="email" autocomplete="username" placeholder="Your Supabase Auth email"></label><label>Admin password<input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="Supabase Auth password"></label></div><div class="actions" style="margin-top:10px"><button class="btn primary" id="adminLogin">Sign in</button><button class="btn" id="adminLogout">Sign out</button><span id="authStatus" style="color:var(--muted);font-size:12px;align-self:center"></span></div><section class="adminSectionBox" id="addPlayerSection" style="display:none"><div class="adminSectionHead"><div><div class="eyebrow">PLAYER MANAGEMENT</div><h3>Add New Player</h3></div><button class="btn primary" type="button" id="modeAddPlayer">Add New Player</button></div><div id="newPlayerForm" class="adminForm hidden" style="margin-top:14px"><label>Player Position<select class="field" id="newPlayerPosition"><option value="">Select player position…</option></select></label><label id="newPlayerNameWrap" class="hidden">Edit New Player Name<input class="field" id="newPlayerName" placeholder="Enter new player name"></label><div id="newPlayerSaveWrap" class="hidden" style="align-self:end"><button class="btn primary" type="button" id="addPlayer">Save New Player</button></div></div></section><section class="adminSectionBox" id="editPlayerSection" style="display:none;margin-top:14px"><div class="adminSectionHead"><div><div class="eyebrow">PLAYER MANAGEMENT</div><h3>Edit Player Stats</h3></div></div><div class="adminForm" id="playerPickerForm" style="margin-top:14px"><label>Search Player by Name<input class="field" id="editPlayerSearch" placeholder="Type player name…" autocomplete="off"><div class="suggestions" id="editPlayerSuggestions"></div><select class="field hidden" id="editPlayer" aria-label="Selected player"></select></label><label>Player name<input class="field" id="fName"></label>
+<label>Country<div class="countrySelect" id="adminCountrySelect"><input class="field" id="fNationality" placeholder="Search country…" autocomplete="off" aria-expanded="false"><button class="countrySelectToggle" type="button" aria-label="Show countries">▾</button><div class="countrySelectMenu" id="adminCountryMenu" role="listbox"></div></div><button class="btn" type="button" id="clearNationality" style="margin-top:5px">Clear Country</button><span id="nationalityPreview" class="countryMark"></span></label><label>Matches<input class="field" id="fMatches" type="number" min="0"></label><label>Goals<input class="field" id="fGoals" type="number" min="0"></label><label>Assists<input class="field" id="fAssists" type="number" min="0"></label><label id="account2PositionField" style="display:none">Player Position<select class="field" id="fPosition"><option value="">Unassigned</option><option>Strikers/Second Strikers</option><option>Wingers</option><option>Attacking/Central Midfielders</option><option>Defensive Midfielders</option><option>Full Backs</option><option>Center Backs</option><option>Goalkeepers</option></select></label><div id="account2Fields" style="grid-column:1/-1;display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><label>Braces<input class="field" id="fBrace" type="number" min="0"></label><label>Hat-tricks<input class="field" id="fHatTrick" type="number" min="0"></label><label>Pokers<input class="field" id="fPoker" type="number" min="0"></label><label>Hauls<input class="field" id="fHaul" type="number" min="0"></label></div><label id="gkFieldsLabel" style="grid-column:1/-1;color:var(--gold);font-weight:800">GOALKEEPER STATISTICS (use these fields for Goalkeepers)</label>
+<div id="gkFields" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<label>Shots Faced<input class="field" id="fShotsFaced" type="number" min="0"></label>
+<label>Goals Saved<input class="field" id="fGoalsSaved" type="number" min="0"></label>
+<label>Goals Conceded<input class="field" id="fGoalsConceded" type="number" min="0"></label>
+<label>Clean Sheets<input class="field" id="fCleanSheets" type="number" min="0"></label>
+<label>Penalties Faced<input class="field" id="fPenaltiesFaced" type="number" min="0"></label>
+<label>Penalties Saved<input class="field" id="fPenaltiesSaved" type="number" min="0"></label>
+</div><div class="profileUploadGrid"><div class="imageControl"><strong>Player's photo</strong><div id="playerPreviewWrap"><div class="previewPlaceholder">No player photo selected</div></div><input class="field" id="fPlayerPhotoFile" type="file" accept="image/*"><div class="imageButtons"><button class="btn" type="button" id="removePlayerPhoto">Remove Player's Photo</button></div></div><div class="imageControl"><strong>Player's card photo</strong><div id="cardPreviewWrap"><div class="previewPlaceholder">No card image selected</div></div><input class="field" id="fCardPhotoFile" type="file" accept="image/*"><div class="imageButtons"><button class="btn" type="button" id="removeCardPhoto">Remove Player Card Photo</button></div></div></div></div><div class="actions" style="margin-top:16px"><button class="btn primary" id="savePlayer">Save Stats</button><button class="btn hidden" id="savePlayerName">Save Player Name</button><button class="btn" id="deletePlayer">Delete player</button></div></section><div style="border-top:1px solid var(--line);margin:22px 0 16px;padding-top:18px"><div class="eyebrow">MONTH-END WORKFLOW</div><h3 style="margin:5px 0">Generate Monthly Awards</h3><p style="color:var(--muted);font-size:13px;margin:0 0 12px">Update cumulative player stats for the month, choose the month, then generate all nine awards together. The monthly snapshot is saved once, so every award uses the same update batch.</p><div class="filters"><input class="field" id="potmMonth" type="month" aria-label="Award month"><button class="btn gold" id="generatePotm">Generate Monthly Awards</button></div><p style="font-size:12px;color:var(--muted)">Generate nominees first, announce winners for review, then publish to the Awards section. Nothing is published until Publish Winners is pressed.</p><div id="awardWorkflowPreview"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+const positions=["Strikers/Second Strikers","Wingers","Attacking/Central Midfielders","Defensive Midfielders","Full Backs","Center Backs","Goalkeepers"];
+const sections=["Main Ranking",...positions];
+const initial = [
+["Gabriel Batistuta",754,521,271],["Lionel Messi",389,252,115],["Bebeto",320,129,71],["David Villa",243,104,58],["Michael Owen",216,73,50],["El-Hadji Diouf",150,60,36],["Sergio Aguero",84,53,27],["Didier Drogba",75,45,24],["Ruud Van Nistelrooj",72,43,24],["Andriy Shevchenko",68,42,28],["Dimitar Berbatov",98,42,21],["Luis Suarez",57,42,15],["Cristiano Ronaldo",68,42,27],["Raul Gonzalez",143,40,28],["Darwin Nunez",78,31,14],["Wayne Rooney",46,27,19],["Robert Lewandowski",49,23,12],["Castolo",58,23,16],["Mikel Oyarzabal",42,15,6],["Alexander Sorloth",31,15,11],["Pierre-Emerick Aubameyang",17,14,11],["Edinson Cavani",27,12,5],["Eric Cantona",6,3,3]
+].map((r,i)=>({rank:i+1,name:r[0],matches:r[1],goals:r[2],assists:r[3],position:positions[0],photo:"",cardPhoto:"",playerPhoto:"",shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0}));
+const STORAGE="eliteStrikersPlayers", BASELINE="eliteStrikersBaseline_v3", ARCHIVE="eliteStrikersPotmArchive_v3";
+let activeAccount="account_1";
+const ESD_COUNTRIES = [["AR", "Argentina"], ["BR", "Brazil"], ["BD", "Bangladesh"], ["ES", "Spain"], ["IT", "Italy"], ["FR", "France"], ["GB-ENG", "England"], ["NL", "Netherlands"], ["UY", "Uruguay"], ["DE", "Germany"], ["PT", "Portugal"], ["BE", "Belgium"], ["GB-WLS", "Wales"], ["SE", "Sweden"], ["RS", "Serbia"], ["SN", "Senegal"], ["NO", "Norway"], ["GB-NIR", "Northern Ireland"], ["IE", "Ireland"], ["JP", "Japan"], ["MY", "Malaysia"], ["MX", "Mexico"], ["HU", "Hungary"], ["GH", "Ghana"], ["GE", "Georgia"], ["EG", "Egypt"], ["GA", "Gabon"], ["CZ", "Czechia"], ["CI", "Côte d'Ivoire"], ["CO", "Colombia"], ["CL", "Chile"], ["CM", "Cameroon"], ["BG", "Bulgaria"], ["CA", "Canada"], ["DK", "Denmark"], ["GB-SCT", "Scotland"], ["UA", "Ukraine"], ["HR", "Croatia"], ["PE", "Peru"], ["TT", "Trinidad & Tobago"], ["TR", "Türkiye"], ["US", "USA"], ["PL", "Poland"], ["NG", "Nigeria"], ["CH", "Switzerland"], ["DZ", "Algeria"]];
+
+const account2Names=["Gareth Bale", "Dragan Stoichov", "Ferenc Puskas ", "Erling Haaland", "Rafael Marquez", "Denis Irwin", "John O'shea", "Robbie Keane", "Antoine Semenyo", "Khicha Kvarathskhelia", "Mohammad Salah", "Piere-Emerick Aubameyang", "Ivan Zamorano", "Samuel Eto'o", "Alphonso Davies", "Christian Eriksen", "Andriy Shevchenko", "Hamza Choudhury", "Dwight Yorke", "Claudio Pizarro", "George Best", "Luka Modric", "Clint Dempsey", "Eden Hazard", "Vincent Kompany", "Thomas Vermulen", "Daniel Van Buytan", "Kevin de Bruyne", "Pavel Nedved", "Tomas Rosicky", "Jan Koller", "Darren Fletcher", "Scott Mctominay", "Dennis Law", "Zlatan Ibrahimovic", "Freddie Ljungberg", "Didier Drogba", "Ya Ya Toure", "Ivan Cordoba", "James Rodriguz", "Hristo Stoichov", "Dimitar Berbatov", "Sadio Mane", "El-Hadji Diouf", "Thomas Muller", "Karl-Heinze Rummenigge", "Basrian Schweinstiger", "Lothar Matthaus", "Mario Gotze", "Philip Lahm", "Oliver Kahn", "Klaus Auganthaler", "Per Mertesacker", "Uli Hoeneb", "Miroslav Klose", "Franz Backenbauer", "Joshua Kimmich", "Marco Reus", "Cristiano Ronaldo", "Luis Figo", "Deco", "Rui Costa", " Bruno Fernandes", " Pepe", "Ricardo Quaresma", "Rudd Gullit", "Johan Cruyff", "Frank Rijkaard", "Edwin Van der Sar", "Ronald Koeman", "Ruud van Nistelrooij", "Jaap Stam", "Edgar Davids", "Marco Van Basten", "Clarence Seedorf", "Wesley Sneijder", "Roy Makaay", "Dennis Bergkamp", "Mark van Bommel", "Philip Cocu", "Giovanni Van Bronckhorst", "Virjil Van Dijk", "Patrick Kluivert", "Rafael Van daar vaart", "Dirk Kuyt", "Luis Suarez", "Diego Forlan", "Martin Caserec", "Raphael Varane", "Lilian Thuram", "Mithcell Platini", "Eric Cantona", "Frank Ribery", "Ousmane Dembele", " Christian Viera", " Calude Makelele", "Marcel Dessaily", "Kylian Mbappe", " Christian Karembau", "Emmanuel Petit", "Antoine Griezmann", "Hugo Lloris", "Robert Pires", " Bixente Lizarazu", "Karim Benzema", "Vincent Candela", "Ludovic Guily", "Olivier Giroud", "Mikael Silvestre", "Desire Doue", "Thierry Henry", " Wayne Rooney", "David Beckham", " Jude Bellingham", "Steven Gerrard", "Rio Ferdinand", " Paul Scholes", "Michael Owen", "Frank Lampard", "Gary Cahill", "Cole Palmer", "Declan Rice", "Andy Cole", "Bryan Robson", "Steve Mcmaname", "Harry Kane", "Trent Alexander Arnold", "Jack Wilshere", " Ray Porlour", "Lee Dixon", "Paul Gascoigne", "Tony Adams", "David Seaman", "Sulzeer Campbell", " Paolo Maldini", "Franco Baresi", " Fabio Cannavaro", "Francesco Totti", "Alesandro Nesta", " Andrea Pirlo", "Alessandro Del Piero", " Leonardo Bonucci", " Zianfranco Zola", " Riberto Baggio", "Georgio Chiellini", "Christian Vieri", "Ricardo Ferri", "Gennaro Gattuso", "Daniele De rossi", "Filippo Inzaghi", "Gianluca Zambrotta", "Demetrio Albertini", "Roberto Donadoni", "Lorenzo Insigne", "Alessandro Costacurta", "Giuseppe Bergomi", "Christian Panucci", "Massimo Oddo", "Massimo Ambrosini", "Daniele Massaro", " Stefano Fiore", " Maurizio Ganz", " Andres Iniesta", "Carles Puyol", "Xavi Hernandez", "Diego Costa", "Lamine Yamal", "Rodrigo Hernandez", "Sergio Busquets", "Raul Gonzalez", "Gerrard Pique", "Thiago Alcantara", "Pep Guardiola", "Xabi Alonso", "David Villa", " Guti", "Fernando Torres", " Albert Ferrar", "Jordi Alba ", " Sergi Barjuan", " Fernando Morientes", "Bojan Krkic", "Gaizka Mendieta", "Luis Garcia", "Riqui Puig", "Pele", "Neymar Junior", "Ricardo Kaka", "Ze Roberto", "Ronaldinho Gaucho", "Zico", " Roberto Carlos", "Rivaldo", "Romario", " Marcelo", " Gilberto Silva", " Adriano", " Cafu", "Edmilson", "Bebeto Oliveira", "Alexander Pato", "Maicon", " Giovane Elber", " Baletti", " Paulo Seegio", " Serginho", "Aldair", " Denilson", "Evair", "Leo Junior", " Socrates", "Lionel Messi", "Sergio Aguero", "Julian Alvarez", "Diego Maradona", "Juan Sebastian Veron", "Carlos Tevez", "Javier Zanetti", "Javier Saviola", "Enzo Fernandez", "Nicolas Paz", " Lisandro Martinez", "Cristian Romero", "Lautaro Martinez", "Diego Milito", "Martin Demichelis", "Paulo Dybala", "Alexis Mac Allister", "Giuliano Simeone", "Rodrigo De Paul", "Esteban Cambiasso", "Mauro Icardi", "Flaco Lopez", "Jonathan Calleri", "Agustin Giay", "Rodrigo Garro", "Alan Franco", "Santiago Ramos", "Alvaro Barreal", "Gabriel Batistuta"];
+let players=loadPlayers(), currentSection=sections[0], archive=loadArchive(), baseline=loadBaseline();
+let supabaseClient=null, adminSession=null, cloudReady=false, remotePlayerNames=new Set(), remotePlayerIds=new Set(), siteStateTableReady=false, siteStateSyncQueue=Promise.resolve(), baselineCloudUpdatedAt=null;
+try { if(window.supabase && window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.url && window.SUPABASE_CONFIG.publishableKey) supabaseClient=window.supabase.createClient(window.SUPABASE_CONFIG.url,window.SUPABASE_CONFIG.publishableKey); } catch(e) { console.error("Supabase initialization failed",e); }
+function accountStorageKey(k){return k+"_"+activeAccount}
+function stateCloudKey(k){return activeAccount==="account_1"?k:activeAccount+"_"+k}
+function loadPlayers(){try{const x=localStorage.getItem(accountStorageKey(STORAGE))||(activeAccount==="account_1"?localStorage.getItem(STORAGE):null);const list=x?JSON.parse(x):initial.map(p=>({...p}));return list.map(p=>({...p,position:activeAccount==="account_2"?(p.position??""):(p.position||positions[0]),cardPhoto:p.cardPhoto||p.photo||"",playerPhoto:p.playerPhoto||"",shotsFaced:+p.shotsFaced||0,goalsSaved:+p.goalsSaved||0,goalsConceded:+p.goalsConceded||0,cleanSheets:+p.cleanSheets||0,penaltiesFaced:+p.penaltiesFaced||0,penaltiesSaved:+p.penaltiesSaved||0}))}catch(e){return initial.map(p=>({...p}))}}
+function save(){localStorage.setItem(accountStorageKey(STORAGE),JSON.stringify(players));if(supabaseClient&&adminSession)return syncPlayersToCloud().then(()=>true).catch(e=>{console.error(e);setCloudStatus("Local save succeeded, but player cloud sync failed: "+(e.message||e));return false});return Promise.resolve(true)}
+function setCloudStatus(msg){const el=document.getElementById("cloudStatus");if(el)el.textContent=msg}
+
+
+async function syncPlayersToCloud(){
+ if(!supabaseClient||!adminSession)return;
+ // Existing players are updated by immutable database id, never by editable name.
+ const existing=players.filter(p=>p.id!==undefined&&p.id!==null);
+ const fresh=players.filter(p=>p.id===undefined||p.id===null);
+ if(existing.length){
+  const rows=existing.map(p=>({...playerToRow(p),id:p.id}));
+  const {error}=await supabaseClient.from("players").upsert(rows,{onConflict:"id"});
+  if(error)throw error;
+ }
+ if(fresh.length){
+  const {data,error}=await supabaseClient.from("players").insert(fresh.map(playerToRow)).select("id,name");
+  if(error)throw error;
+  for(const row of data||[]){const player=fresh.find(p=>p.name===row.name);if(player)player.id=row.id;}
+  localStorage.setItem(accountStorageKey(STORAGE),JSON.stringify(players));
+ }
+ const currentIds=new Set(players.filter(p=>p.id!==undefined&&p.id!==null).map(p=>String(p.id)));
+ const staleIds=[...remotePlayerIds].filter(id=>!currentIds.has(String(id)));
+ if(staleIds.length){
+  const {error}=await supabaseClient.from("players").delete().eq("account_id",activeAccount).in("id",staleIds);
+  if(error)throw error;
+ }
+ remotePlayerIds=currentIds;
+ remotePlayerNames=new Set(players.map(p=>p.name));
+ setCloudStatus("Connected · signed in as admin · "+(activeAccount==="account_1"?"Account 1":"Account 2")+" syncs to Supabase.");
+}
+
+
+function persistSiteState(){localStorage.setItem(accountStorageKey(BASELINE),JSON.stringify(baseline));localStorage.setItem(accountStorageKey(ARCHIVE),JSON.stringify(archive));if(supabaseClient&&adminSession)syncSiteStateToCloud().then(()=>setCloudStatus("Connected · player data, Monthly award archive and baseline sync to Supabase.")).catch(e=>{console.error(e);setCloudStatus("Player data may be synced, but Award archive cloud sync failed: "+(e.message||e)+". Run the supplied SQL setup once.")})}
+async function initializeSupabase(){if(!supabaseClient){setCloudStatus("Supabase config/client unavailable. Local browser data is still available.");return}try{const {data:{session}}=await supabaseClient.auth.getSession();adminSession=session;updateAuthUI();const {data,error}=await supabaseClient.from("players").select("*").eq("account_id",activeAccount).order("id");if(error)throw error;if(data&&data.length){players=data.map(rowToPlayer);remotePlayerNames=new Set(players.map(p=>p.name));remotePlayerIds=new Set(players.filter(p=>p.id!==undefined&&p.id!==null).map(p=>String(p.id)));localStorage.setItem(accountStorageKey(STORAGE),JSON.stringify(players));if(!localStorage.getItem(accountStorageKey(BASELINE)))baseline=[];setCloudStatus("Connected · loaded "+players.length+" players from Supabase. Loading shared POTM data…")}else setCloudStatus("Supabase connected; no cloud players yet. Add players from the Admin panel to begin.");try{await loadSiteStateFromCloud(!!adminSession);setCloudStatus(adminSession?"Connected · signed in as admin · player data and POTM data are cloud-enabled.":"Connected · player rankings and shared POTM archive loaded. Editing requires admin sign-in.")}catch(stateErr){console.error(stateErr);siteStateTableReady=false;setCloudStatus("Player database connected. POTM cloud table still needs setup SQL: "+(stateErr.message||stateErr))}fillEditor();render()}catch(e){console.error(e);setCloudStatus("Supabase connection needs setup: "+(e.message||e)+". Local data remains available.")}}
+
+async function switchAccount(id){
+ if(!["account_1","account_2"].includes(id)||id===activeAccount)return;
+ activeAccount=id;baselineCloudUpdatedAt=null;remotePlayerNames=new Set();remotePlayerIds=new Set();currentSection=sections[0];players=loadPlayers();archive=loadArchive();baseline=loadBaseline();
+ pendingAwardDraft=null;try{pendingAwardDraft=JSON.parse(localStorage.getItem(PENDING_AWARDS_KEY+"_"+activeAccount)||"null")}catch(e){pendingAwardDraft=null}
+ lastMonthlySnapshot=null;try{lastMonthlySnapshot=JSON.parse(localStorage.getItem("esdLastMonthlySnapshot_v1_"+activeAccount)||(activeAccount==="account_1"?localStorage.getItem("esdLastMonthlySnapshot_v1"):null)||"null")}catch(e){}
+ lastMonthlyStateBackup=null;try{lastMonthlyStateBackup=JSON.parse(localStorage.getItem("esdMonthlyStateBackup_v1_"+activeAccount)||"null")}catch(e){}
+ document.getElementById("countryFilter").value="";
+ document.querySelectorAll("#accountTabs button").forEach(b=>b.classList.toggle("active",b.dataset.account===id));
+ if(supabaseClient){
+  const {data,error}=await supabaseClient.from("players").select("*").eq("account_id",id).order("id");
+  if(error){setCloudStatus("Could not load selected account: "+error.message);return}
+  if(data&&data.length){players=data.map(rowToPlayer);remotePlayerNames=new Set(players.map(p=>p.name));remotePlayerIds=new Set(players.filter(p=>p.id!==undefined&&p.id!==null).map(p=>String(p.id)));localStorage.setItem(accountStorageKey(STORAGE),JSON.stringify(players))}
+  else if(id==="account_2"&&!localStorage.getItem(accountStorageKey(STORAGE))){players=account2Names.map((name,i)=>({rank:i+1,name,position:"",matches:0,goals:0,assists:0,brace:0,hatTrick:0,poker:0,haul:0,nationality:"",photo:"",cardPhoto:"",playerPhoto:"",shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0}));localStorage.setItem(accountStorageKey(STORAGE),JSON.stringify(players));}
+  await loadSiteStateFromCloud(false).catch(e=>setCloudStatus("Account data loaded; award state unavailable: "+e.message));
+ }else{
+  refreshMonthlySnapshotFromBaseline();
+ }
+ fillEditor();render();renderAwardWorkflow();setCloudStatus((id==="account_1"?"Account 1":"Account 2")+" loaded. Admin changes sync only to this account.");
+}
+function updateAuthUI(){document.body.classList.toggle("admin-mode",!!adminSession);const ab=document.getElementById("adminBtn");if(ab)ab.textContent=adminSession?"Admin Edit":"Admin Login";const st=document.getElementById("authStatus");if(st)st.textContent=adminSession?"Signed in as admin":"Not signed in";const locked=!adminSession;["addPlayer","savePlayer","savePlayerName","deletePlayer","generatePotm","newPlayerName","newPlayerPosition","editPositionFilter","editPlayerSearch","fName","fMatches","fGoals","fAssists","fShotsFaced","fGoalsSaved","fGoalsConceded","fCleanSheets","fPenaltiesFaced","fPenaltiesSaved","fPosition","fNationality","clearNationality","fBrace","fHatTrick","fPoker","fHaul","fCardPhotoFile","fPlayerPhotoFile","removeCardPhoto","removePlayerPhoto","editPlayer","potmMonth"].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=locked});const addSection=document.getElementById("addPlayerSection"),editSection=document.getElementById("editPlayerSection");if(addSection)addSection.style.display=locked?"none":"";if(editSection)editSection.style.display=locked?"none":"";const month=document.getElementById("generatePotm")?.closest(".filters")?.parentElement;if(month)month.style.display=locked?"none":"";document.getElementById("adminLogin")?.classList.toggle("hidden",!!adminSession);document.getElementById("adminLogout")?.classList.toggle("hidden",!adminSession);if(document.getElementById("editPlayer")?.value===""){const saveBtn=document.getElementById("savePlayer"),delBtn=document.getElementById("deletePlayer");if(saveBtn)saveBtn.disabled=true;if(delBtn)delBtn.disabled=true;}renderAwardWorkflow();}
+function loadArchive(){try{return JSON.parse((localStorage.getItem(accountStorageKey(ARCHIVE))||(activeAccount==="account_1"?localStorage.getItem(ARCHIVE):null))||"[]")}catch(e){return []}}
+function saveArchive(){localStorage.setItem(accountStorageKey(ARCHIVE),JSON.stringify(archive));if(supabaseClient&&adminSession)syncSiteStateToCloud().catch(e=>{console.error(e);setCloudStatus("Award archive saved locally; cloud sync failed: "+(e.message||e))})}
+function totals(list=players){return list.map(p=>({playerId:p.id??null,name:p.name,position:p.position??(activeAccount==="account_2"?"":positions[0]),matches:+p.matches||0,goals:+p.goals||0,assists:+p.assists||0,shotsFaced:+p.shotsFaced||0,goalsSaved:+p.goalsSaved||0,goalsConceded:+p.goalsConceded||0,cleanSheets:+p.cleanSheets||0,penaltiesFaced:+p.penaltiesFaced||0,penaltiesSaved:+p.penaltiesSaved||0}))}
+function loadBaseline(){try{const raw=localStorage.getItem(accountStorageKey(BASELINE))||(activeAccount==="account_1"?localStorage.getItem(BASELINE):null);if(raw){const parsed=JSON.parse(raw);return Array.isArray(parsed)?parsed:[]}return []}catch(e){return []}}
+async function saveBaseline(){localStorage.setItem(accountStorageKey(BASELINE),JSON.stringify(baseline));if(supabaseClient&&adminSession){try{await syncSiteStateToCloud();return true}catch(e){console.error(e);setCloudStatus("Baseline saved locally; cloud sync failed: "+(e.message||e));return false}}return true}
+function backupMonthlyStateBeforeSave(){lastMonthlyStateBackup={savedAt:new Date().toISOString(),accountId:activeAccount,baseline:JSON.parse(JSON.stringify(baseline||[])),snapshot:lastMonthlySnapshot?JSON.parse(JSON.stringify(lastMonthlySnapshot)):null};localStorage.setItem("esdMonthlyStateBackup_v1_"+activeAccount,JSON.stringify(lastMonthlyStateBackup))}
+function ratio(a,b){return b?Number((a/b).toFixed(2)):0}
+function computed(p){return {...p,contributions:(+p.goals||0)+(+p.assists||0),goalRatio:ratio(+p.goals||0,+p.matches||0),assistRatio:ratio(+p.assists||0,+p.matches||0),gcr:ratio((+p.goals||0)+(+p.assists||0),+p.matches||0)}}
+function initials(name){return String(name||"?").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function avatarHTML(p,cls="avatar"){const src=p.playerPhoto||"";return `<div class="${cls}">${src?`<img src="${esc(src)}" alt="${esc(p.name)} photo">`:esc(initials(p.name))}</div>`}
+function sortList(list){const q=(document.getElementById("search")?.value||"").trim().toLowerCase(),by=document.getElementById("sortBy")?.value||"goals",dir=document.getElementById("sortDir")?.value==="asc"?1:-1;return list.map(computed).filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>{const av=by==="name"?a.name:(+a[by]||0),bv=by==="name"?b.name:(+b[by]||0);return typeof av==="string"?dir*av.localeCompare(bv):dir*(av-bv)})}
+function renderNav(){document.getElementById("sectionNav").innerHTML=sections.map(s=>`<button class="${currentSection===s?'active':''}" data-section="${esc(s)}">${esc(s)}</button>`).join("")}
+
+function ballonIcon(cls="miniTrophy"){return `<svg class="${cls}" viewBox="0 0 100 120" role="img" aria-label="Ballon d'Or-style trophy"><defs><linearGradient id="goldball" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff2a8"/><stop offset=".35" stop-color="#d6a92e"/><stop offset=".68" stop-color="#fff0a0"/><stop offset="1" stop-color="#8c5a0b"/></linearGradient></defs><ellipse cx="50" cy="42" rx="31" ry="34" fill="url(#goldball)" stroke="#f9e5a0" stroke-width="2"/><path d="M25 28l18-15 20 8 10 20-13 24-22 5-17-19z" fill="none" stroke="#9d7016" stroke-width="2"/><path d="M38 10l7 16 17 2M20 37l20-4 10 15 20-7M31 67l8-19 20 4 8 15" fill="none" stroke="#fff1b0" stroke-width="2"/><path d="M39 74h22l5 16H34z" fill="url(#goldball)"/><path d="M30 91h40v8H30z" fill="#c58b1b" stroke="#f9e5a0"/><path d="M25 101h50v8H25z" fill="url(#goldball)" stroke="#9d7016"/><ellipse cx="50" cy="43" rx="12" ry="16" fill="#f8e6a1" opacity=".3"/></svg>`}
+function normalizedPlayerName(v){return String(v||"").trim().toLocaleLowerCase()}
+// Baseline and snapshot records are matched only by immutable Supabase Player ID.
+function findPlayerRecord(list,p){if(p?.id==null)return null;return (list||[]).find(x=>x?.playerId!=null&&String(x.playerId)===String(p.id))||null}
+function deltaFor(p,base){const old=findPlayerRecord(base,p)||{matches:0,goals:0,assists:0,shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0};const keys=["matches","goals","assists","shotsFaced","goalsSaved","goalsConceded","cleanSheets","penaltiesFaced","penaltiesSaved"],d={};keys.forEach(k=>{if(old[k]===undefined&&["shotsFaced","goalsSaved","goalsConceded","cleanSheets","penaltiesFaced","penaltiesSaved"].includes(k))old[k]=+p[k]||0;d[k]=(+p[k]||0)-(+old[k]||0)});d.contributions=d.goals+d.assists;d.savePct=d.shotsFaced>0?d.goalsSaved/d.shotsFaced*100:0;return d}
+function refreshMonthlySnapshotFromBaseline(){
+ const now=new Date(),selectedMonth=document.getElementById("potmMonth")?.value,month=selectedMonth||now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+ const sameMonth=lastMonthlySnapshot?.month===month,previous=sameMonth?(lastMonthlySnapshot?.players||[]):[],missing=[];
+ const batch=players.map(p=>{
+  const oldSnap=findPlayerRecord(previous,p);let oldBase=findPlayerRecord(baseline,p);
+  if(!oldBase){
+   // Both accounts use the same Snapshot rule: a missing baseline is treated as zero.
+   // Each account still reads only its own baseline array.
+   missing.push(p.name);
+   oldBase={playerId:p.id??null,name:p.name,position:p.position??"",matches:0,goals:0,assists:0,shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0};
+  }
+  const d=deltaFor(p,[oldBase]),next={playerId:p.id??oldSnap?.playerId??null,name:p.name,nationality:p.nationality||"",position:p.position??(activeAccount==="account_2"?"":positions[0]),addedMatches:d.matches,addedGoals:d.goals,addedAssists:d.assists,addedContributions:d.contributions,addedShotsFaced:d.shotsFaced,addedGoalsSaved:d.goalsSaved,addedGoalsConceded:d.goalsConceded,addedCleanSheets:d.cleanSheets,addedPenaltiesFaced:d.penaltiesFaced,addedPenaltiesSaved:d.penaltiesSaved,savePct:d.savePct,cardPhoto:p.cardPhoto||p.photo||"",playerPhoto:p.playerPhoto||""};
+  const same=oldSnap&&["addedMatches","addedGoals","addedAssists","addedContributions","addedShotsFaced","addedGoalsSaved","addedGoalsConceded","addedCleanSheets","addedPenaltiesFaced","addedPenaltiesSaved"].every(k=>(+oldSnap[k]||0)===(+next[k]||0));
+  return same?{...oldSnap,playerId:next.playerId,name:next.name,nationality:next.nationality,position:next.position,cardPhoto:next.cardPhoto,playerPhoto:next.playerPhoto}:next;
+ }).filter(Boolean);
+ const md=new Date(month+"-15T12:00:00");
+ lastMonthlySnapshot={month,label:md.toLocaleDateString(undefined,{month:"long",year:"numeric"}),players:batch,missingBaselinePlayers:missing};
+ localStorage.setItem("esdLastMonthlySnapshot_v1_"+activeAccount,JSON.stringify(lastMonthlySnapshot));
+}
+
+function getPotmCandidates(record){return (record.candidates||[])}
+
+
+function photoPanel(src,alt){return src?`<img src="${esc(src)}" alt="${esc(alt)}">`:`<div class="profilePhotoPlaceholder">No image uploaded yet</div>`}
+
+function potmWinCount(name){return archive.filter(r=>(r.winners?.length?r.winners:[(r.candidates||[])[0]?.name]).includes(name)).length}
+
+function showCompareSuggestions(n){
+ const input=document.getElementById("compareSearch"+n),root=document.getElementById("compareSuggestions"+n),selected=document.getElementById("comparePlayer"+n),other=document.getElementById("comparePlayer"+(n===1?2:1)).value;
+ const q=input.value.trim().toLowerCase();
+ const matches=players.map((p,i)=>({p,i})).filter(x=>x.p.name.toLowerCase().includes(q)&&String(x.i)!==other).slice(0,12);
+ root.innerHTML=matches.length?matches.map(x=>`<button type="button" data-player-index="${x.i}">${esc(x.p.name)} <span style="color:var(--muted);font-size:11px">· ${esc(x.p.position||(activeAccount==="account_2"?"Unassigned":positions[0]))}</span></button>`).join(""):'<div style="padding:9px;color:var(--muted);font-size:12px">No matching player.</div>';
+ root.style.display="block";
+}
+function chooseComparedPlayer(n,i){
+ const p=players[i];if(!p)return;
+ const otherIndex=document.getElementById("comparePlayer"+(n===1?2:1)).value;
+ if(String(i)===otherIndex){document.getElementById("comparisonResults").innerHTML='<div class="sectionNote">Please choose two different players.</div>';return;}
+ document.getElementById("comparePlayer"+n).value=String(i);
+ document.getElementById("compareSearch"+n).value=p.name;
+ document.getElementById("compareSuggestions"+n).style.display="none";
+ document.getElementById("compareSuggestions"+n).innerHTML="";
+ renderComparison();
+}
+function fillComparisonSelects(){const a=document.getElementById('comparePlayer1'),b=document.getElementById('comparePlayer2');a.value='';b.value='';document.getElementById('compareSearch1').value='';document.getElementById('compareSearch2').value='';document.getElementById('compareSuggestions1').innerHTML='';document.getElementById('compareSuggestions2').innerHTML='';document.getElementById('compareSuggestions1').style.display='none';document.getElementById('compareSuggestions2').style.display='none';document.getElementById('comparisonResults').innerHTML='<div class="sectionNote">Search and choose two different players to compare.</div>'}
+
+function fillEditor(){const sel=document.getElementById("editPlayer"),old=sel.value;sel.innerHTML='<option value="">Select a player…</option>'+players.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join("");const newPos=document.getElementById("newPlayerPosition"),chosenNewPos=newPos.value;newPos.innerHTML=`<option value="">Select player position…</option>`+positions.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");if(positions.includes(chosenNewPos))newPos.value=chosenNewPos;if(old!==""&&Number(old)<players.length)sel.value=old;else sel.value="";renderEditPlayerSuggestions();populateForm()}
+function renderEditPlayerSuggestions(){const q=(document.getElementById("editPlayerSearch")?.value||"").trim().toLowerCase(),pos="all",root=document.getElementById("editPlayerSuggestions"),matches=players.map((p,i)=>({p,i})).filter(x=>x.p.name.toLowerCase().includes(q)).slice(0,15);root.innerHTML=matches.map(x=>`<button type="button" data-edit-player="${x.i}">${esc(x.p.name)} <span style="color:var(--muted);font-size:11px">· ${esc(x.p.position||(activeAccount==="account_2"?"Unassigned":positions[0]))}</span></button>`).join("");root.style.display=matches.length?"block":"none";if(!matches.length)root.innerHTML='<div style="padding:9px;color:var(--muted);font-size:12px">No matching player.</div>'}
+function chooseEditPlayer(i){const sel=document.getElementById("editPlayer");if(!players[i])return;sel.value=String(i);document.getElementById("editPlayerSearch").value=players[i].name;document.getElementById("editPlayerSuggestions").style.display="none";populateForm()}
+function setPreview(id,src,label){document.getElementById(id).innerHTML=src?`<img class="preview" src="${esc(src)}" alt="${esc(label)}">`:'<div class="previewPlaceholder">No image selected</div>'}
+
+async function imageToDataURL(file){if(!file||!file.type.startsWith("image/"))throw Error("Please choose an image file.");const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=data});const scale=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.82)}
+function handleImageUpload(inputId,field){document.getElementById(inputId).addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;const i=Number(document.getElementById("editPlayer").value);if(!adminSession||!players[i]){alert("Sign in as admin first.");e.target.value="";return}try{const data=await imageToDataURL(file);let url=data;if(supabaseClient){const path=`${encodeURIComponent(players[i].name).replace(/%/g,"_")}/${field}-${Date.now()}.jpg`;const blob=await(await fetch(data)).blob();const up=await supabaseClient.storage.from("player-images").upload(path,blob,{contentType:"image/jpeg",upsert:true});if(up.error)throw new Error("Storage upload failed. Run the included SQL/storage setup: "+up.error.message);url=supabaseClient.storage.from("player-images").getPublicUrl(path).data.publicUrl}const nationalityInput=document.getElementById("fNationality").value.trim();const selectedCountry=nationalityInput?countryByName(nationalityInput):null;if(nationalityInput&&!selectedCountry)throw new Error("Select a country from the searchable country list before uploading the photo.");players[i]={...players[i],[field]:url,nationality:selectedCountry?selectedCountry[1]:(players[i].nationality||"")};if(field==="cardPhoto")players[i].photo=url;const synced=await save();if(!synced)throw new Error("Photo saved locally, but player cloud sync failed. Check the cloud status before refreshing.");render();document.getElementById("editPlayer").value=String(i);populateForm();setCloudStatus("Image and nationality saved successfully.")}catch(err){alert("Could not upload image: "+err.message)}e.target.value=""})}
+
+
+const LABELS_KEY="esdColumnLabels_v1",DEFAULT_COLUMN_LABELS={rank:"#",name:"Player",matches:"Matches",goals:"Goals",assists:"Assists",contributions:"Goal Contributions",goalRatio:"Goal Ratio",assistRatio:"Assist Ratio",gcr:"Goal Contribution Ratio",profile:"Profile",shotsFaced:"Shots Faced",goalsSaved:"Saved",goalsConceded:"Goals Conceded",savePct:"Save %",concedingPct:"Goals Concede %",cleanSheets:"Clean Sheets",cleanSheetPct:"Clean Sheet %",shotsPerMatch:"Shots Faced per Match",savesPerMatch:"Saved per Match",concededPerMatch:"Goals Conceded per Match",penaltiesFaced:"Penalties Faced",penaltiesSaved:"Penalties Saved",penaltySavePct:"Penalty Save %"};
+let columnLabels={...DEFAULT_COLUMN_LABELS};try{columnLabels={...columnLabels,...JSON.parse((localStorage.getItem(accountStorageKey(LABELS_KEY))||(activeAccount==="account_1"?localStorage.getItem(LABELS_KEY):null))||"{}")}}catch(e){}
+const OLD_DEFAULT_LABELS={concedingPct:"Goals Conceded %",shotsPerMatch:"Shots Faced/Match",savesPerMatch:"Saves/Match",concededPerMatch:"Goals Conceded/Match",penaltiesSaved:"Penalty Saves"};Object.keys(OLD_DEFAULT_LABELS).forEach(k=>{if(columnLabels[k]===OLD_DEFAULT_LABELS[k])columnLabels[k]=DEFAULT_COLUMN_LABELS[k]});
+let lastMonthlySnapshot=null;try{lastMonthlySnapshot=JSON.parse(localStorage.getItem("esdLastMonthlySnapshot_v1_"+activeAccount)||(activeAccount==="account_1"?localStorage.getItem("esdLastMonthlySnapshot_v1"):null)||"null")}catch(e){}
+let lastMonthlyStateBackup=null;try{lastMonthlyStateBackup=JSON.parse(localStorage.getItem("esdMonthlyStateBackup_v1_"+activeAccount)||"null")}catch(e){}
+const PENDING_AWARDS_KEY="esdPendingAwards_v1";let pendingAwardDraft=null;try{pendingAwardDraft=JSON.parse(localStorage.getItem(PENDING_AWARDS_KEY+"_"+activeAccount)||"null")}catch(e){pendingAwardDraft=null}
+function glovesIcon(){return `<svg viewBox="0 0 100 100" role="img" aria-label="Golden gloves award"><defs><linearGradient id="gloveGold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff0a0"/><stop offset=".5" stop-color="#d9ad3f"/><stop offset="1" stop-color="#9b6c17"/></linearGradient></defs><path d="M20 50V27q0-6 6-6t6 6v17-27q0-6 6-6t6 6v25-30q0-6 6-6t6 6v30-23q0-6 6-6t6 6v31l6-9q4-6 9-2 4 4 0 10L65 79q-5 9-17 9H35q-15 0-15-16z" fill="url(#gloveGold)" stroke="#f7e4a0" stroke-width="2" stroke-linejoin="round"/></svg>`}
+function persistColumnLabels(){localStorage.setItem(accountStorageKey(LABELS_KEY),JSON.stringify(columnLabels));if(supabaseClient&&adminSession){siteStateSyncQueue=siteStateSyncQueue.catch(()=>{}).then(async()=>{const {error}=await supabaseClient.from("site_state").upsert([{state_key:stateCloudKey("column_labels"),state_value:columnLabels}],{onConflict:"state_key"});if(error)throw error});siteStateSyncQueue.then(()=>setCloudStatus("Column headings saved online and synced across devices.")).catch(e=>setCloudStatus("Column headings saved locally, but cloud sync failed: "+e.message))}}
+function generatePotm(){
+ if(!adminSession){alert("Sign in as admin to generate monthly awards.");return}
+ const month=document.getElementById("potmMonth").value;if(!month){alert("Choose the award month first.");return}
+ const md=new Date(month+"-15T12:00:00"),label=md.toLocaleDateString("en-US",{month:"long"})+", "+md.getFullYear();
+ if(archive.some(a=>a.month===month)&&!confirm("Awards for this month already exist. Generate a replacement preview? The published awards will remain unchanged until Publish Winners."))return;
+ if(pendingAwardDraft&&pendingAwardDraft.month!==month&&!confirm("Replace the unpublished award preview for "+pendingAwardDraft.label+"?"))return;
+ if(!Array.isArray(baseline)||!baseline.length){alert("A saved monthly baseline is missing. Awards are blocked to prevent incorrect nominees. Restore the baseline first.");return}
+ if(!lastMonthlySnapshot||lastMonthlySnapshot.month!==month){alert("The saved Monthly Snapshot does not match the selected award month. Save the player stats again for this month before generating nominees.");return}
+ if((lastMonthlySnapshot.missingBaselinePlayers||[]).length){alert("Snapshot is incomplete. Missing baseline for: "+lastMonthlySnapshot.missingBaselinePlayers.join(", ")+". Restore these players' baseline before generating nominees.");return}
+ const batch=players.map(p=>findPlayerRecord(lastMonthlySnapshot.players||[],p)).filter(Boolean);
+ if(batch.length!==players.length){alert("Monthly Snapshot is missing one or more players. No nominees were generated.");return}
+ // A player must have played at least one match in the selected month to be eligible for any award.
+ const eligibleBatch=batch.filter(p=>(+p.addedMatches||0)>0);
+ // Keep the existing award formulas, ranking criteria and candidate limits unchanged.
+ const out=eligibleBatch.filter(p=>p.position!==positions[6]&&(p.addedGoals!==0||p.addedAssists!==0||p.addedMatches>0)).sort((a,b)=>b.addedContributions-a.addedContributions||a.addedMatches-b.addedMatches||b.addedGoals-a.addedGoals).slice(0,10);
+ const gks=eligibleBatch.filter(p=>p.position===positions[6]&&(p.addedMatches>0||p.addedShotsFaced!==0||p.addedGoalsSaved!==0||p.addedGoalsConceded!==0||p.addedCleanSheets!==0||p.addedPenaltiesSaved!==0)).map(p=>({...p,points:4*((p.addedMatches>0?(p.addedCleanSheets/p.addedMatches)*10:0)+(p.addedShotsFaced>0?(p.addedGoalsSaved/p.addedShotsFaced)*20:0)+(p.addedMatches>0?p.addedGoalsSaved/p.addedMatches:0)+(p.addedPenaltiesFaced>0?(p.addedPenaltiesSaved===1&&(p.addedPenaltiesFaced===1||p.addedPenaltiesFaced===2)?0.25:((p.addedPenaltiesSaved/p.addedPenaltiesFaced)*2)+(p.addedPenaltiesSaved*0.25)):0)),cleanSheetPct:p.addedMatches>0?p.addedCleanSheets/p.addedMatches*100:0,savePct:p.addedShotsFaced>0?p.addedGoalsSaved/p.addedShotsFaced*100:0,penaltySavePct:p.addedPenaltiesFaced>0?p.addedPenaltiesSaved/p.addedPenaltiesFaced*100:0,savedPerMatch:p.addedMatches>0?p.addedGoalsSaved/p.addedMatches:0})).sort((a,b)=>b.points-a.points).slice(0,3);
+ const outfield=eligibleBatch.filter(p=>p.position!==positions[6]);
+ const soulier=outfield.filter(p=>p.addedGoals>0).map(p=>({...p,points:p.addedGoals*2})).sort((a,b)=>b.addedGoals-a.addedGoals||b.addedAssists-a.addedAssists||a.addedMatches-b.addedMatches||a.name.localeCompare(b.name)).slice(0,3);
+ const playmaker=outfield.filter(p=>p.addedAssists>0).map(p=>({...p,points:p.addedAssists*2})).sort((a,b)=>b.addedAssists-a.addedAssists||b.addedGoals-a.addedGoals||a.addedMatches-b.addedMatches||a.name.localeCompare(b.name)).slice(0,3);
+ const contributionTop3=(position)=>outfield.filter(p=>(!position||p.position===position)&&p.addedContributions>0).map(p=>({...p,points:p.addedContributions*2})).sort((a,b)=>b.addedContributions-a.addedContributions||b.addedGoals-a.addedGoals||b.addedAssists-a.addedAssists||a.addedMatches-b.addedMatches||a.name.localeCompare(b.name)).slice(0,3);
+ const special=[
+  {type:"winger",candidates:contributionTop3(positions[1]),tieKeys:["addedContributions","addedGoals","addedAssists","addedMatches"]},
+  {type:"midfielder",candidates:contributionTop3(positions[2]),tieKeys:["addedContributions","addedGoals","addedAssists","addedMatches"]},
+  {type:"defensive_midfielder",candidates:contributionTop3(positions[3]),tieKeys:["addedContributions","addedGoals","addedAssists","addedMatches"]},
+  {type:"defender",candidates:contributionTop3(positions[5]),tieKeys:["addedContributions","addedGoals","addedAssists","addedMatches"]},
+  {type:"fullback",candidates:contributionTop3(positions[4]),tieKeys:["addedContributions","addedGoals","addedAssists","addedMatches"]}
+ ];
+ const topTieNames=(list,keys)=>{if(!list.length)return [];const first=list[0];return list.filter(p=>keys.every(k=>(+p[k]||0)===(+first[k]||0))).map(p=>p.name)};
+ const outW=topTieNames(out,["addedContributions","addedMatches","addedGoals"]),gkW=gks.length?gks.filter(p=>Math.abs(p.points-gks[0].points)<0.00001).map(p=>p.name):[];
+ const stamp=new Date().toISOString(),makeRecord=(type,candidates,winners)=>({type,month,label,createdAt:stamp,candidates,winners});
+ const records=[makeRecord("ballon",out,outW),makeRecord("soulier",soulier,topTieNames(soulier,["addedGoals","addedAssists","addedMatches"])),makeRecord("gants",gks,gkW),makeRecord("playmaker",playmaker,topTieNames(playmaker,["addedAssists","addedGoals","addedMatches"]))];
+ for(const item of special)records.push(makeRecord(item.type,item.candidates,topTieNames(item.candidates,item.tieKeys)));
+ if(!records.some(r=>r.candidates.length)){alert("No monthly stat changes found against the saved baseline. No nominees were generated and the baseline was not changed.");return}
+ const baselineAfter=totals();
+ pendingAwardDraft={month,label,accountId:activeAccount,createdAt:stamp,stage:"nominees",records,baselineAfter,snapshot:{month,label,players:batch}};
+ localStorage.setItem(PENDING_AWARDS_KEY+"_"+activeAccount,JSON.stringify(pendingAwardDraft));
+ renderAwardWorkflow();
+ document.getElementById("awardWorkflowPreview")?.scrollIntoView({behavior:"smooth",block:"start"});
+ alert(`${label} nominees generated. Review the alphabetical nominee lists, then choose Announce Winners. Nothing has been published and the monthly baseline has not advanced.`);
+}
+function awardName(type){return ({ballon:"eBallon d'Or",soulier:"eSoulier d'Or",gants:"eGants d'Or",playmaker:"Playmaker of the Month",winger:"Winger of the Month",midfielder:"Midfielder of the Month",defensive_midfielder:"Defensive Midfielder of the Month",defender:"Defender of the Month",fullback:"Fullback of the Month"})[type]||type}
+function awardTypeOf(record){return record?.type||"ballon"}
+function awardWinnersOf(record){const first=record?.candidates?.[0]?.name;return Array.isArray(record?.winners)&&record.winners.length?record.winners:(first?[first]:[])}
+function awardPoints(candidate,type){if(candidate?.points!==undefined&&candidate?.points!==null)return +candidate.points||0;if(type==="soulier")return (+candidate?.addedGoals||0)*2;if(type==="playmaker")return (+candidate?.addedAssists||0)*2;return ((+candidate?.addedGoals||0)+(+candidate?.addedAssists||0))*2}
+function awardCountryHTML(p){const current=players.find(x=>x.name===p?.name);const nationality=p?.nationality||current?.nationality||"";const label=countryDisplayHTML({nationality});return `<span class="awardCountry">Country: ${label||"Country not set"}</span>`}
+function awardIdentityHTML(p){const current=players.find(x=>x.name===p?.name);const photo=p?.playerPhoto||current?.playerPhoto||"";const avatar=photo?`<img src="${esc(photo)}" alt="${esc(p?.name||"Player")} photo">`:`<span>${esc(initials(p?.name||"Unknown Player"))}</span>`;return `<div class="awardIdentityRow"><div class="awardIdentityPhoto">${avatar}</div><span class="awardPlayerIdentity"><strong>${esc(p?.name||"Unknown Player")}</strong>${awardCountryHTML(p||{})}</span></div>`}
+function renderTop3Table(record,type){if(!record?.candidates?.length)return '<div class="awardNoRecord">No award record yet.</div>';const limit=type==="ballon"?10:3;const rows=record.candidates.slice(0,limit).map((p,i)=>`<tr><td>${i+1}</td><td>${awardIdentityHTML(p)}</td><td>${+p.addedMatches||0}</td><td>${+p.addedGoals||0}</td><td>${+p.addedAssists||0}</td><td>${awardPoints(p,type)}</td></tr>`).join("");return `<div class="awardTop3Wrap"><table class="awardMiniTable"><thead><tr><th>#</th><th>Player</th><th>Matches</th><th>Goals</th><th>Assists</th><th>Points</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+function awardWinnerStats(w,type){if(!w)return "";if(type==="gants")return `${Number(w.points||0).toFixed(2)} Points`;if(type==="ballon")return `${+w.addedGoals||0} Goals · ${+w.addedAssists||0} Assists · ${2*((+w.addedGoals||0)+(+w.addedAssists||0))} Points`;if(type==="soulier")return `${+w.addedGoals||0} Goals · ${+w.addedMatches||0} Matches · ${awardPoints(w,type)} Points`;return `${+w.addedMatches||0} Matches · ${+w.addedGoals||0} Goals · ${+w.addedAssists||0} Assists · ${awardPoints(w,type)} Points`}
+function renderMajorWinner(record,type,subtitle){if(!record)return `<article class="awardPanel majorAwardPanel"><h3>${esc(awardName(type))}</h3><div class="awardSub">${esc(subtitle)}</div><div class="awardNoRecord">No award record yet.</div></article>`;const wins=awardWinnersOf(record),winnerPeople=wins.map(name=>record.candidates?.find(p=>p.name===name)||{name}),w=winnerPeople[0]||record.candidates?.[0];return `<article class="awardPanel majorAwardPanel"><h3>${esc(awardName(type))}</h3><div class="awardSub">${esc(subtitle)}</div>${w?`<div class="awardWinner"><div><span class="pill">${esc(record.label)} WINNER${wins.length>1?"S":""}</span><div class="awardWinnerIdentity">${winnerPeople.map(awardIdentityHTML).join("")}</div><div class="winnerStats">${awardWinnerStats(w,type)}</div><button class="btn primary awardCardAction" data-archive="${type}:${record.month}">View Full List</button><div class="awardInlineSlot" data-award-slot="${type}:${record.month}"></div></div></div>`:'<div class="awardNoRecord">No award record yet.</div>'}</article>`}
+function renderMajorTop3(record,type,subtitle){return renderMajorWinner(record,type,subtitle)}
+function renderSpecialAward(record,type){if(!record)return `<article class="specialAwardPanel"><h3>${esc(awardName(type))}</h3><div class="awardNoRecord">No award record yet.</div></article>`;const wins=awardWinnersOf(record),winnerPeople=wins.map(name=>record.candidates?.find(p=>p.name===name)||{name}),w=winnerPeople[0]||record.candidates?.[0];return `<article class="specialAwardPanel"><h3>${esc(awardName(type))}</h3>${w?`<span class="pill">${esc(record.label)} WINNER${wins.length>1?"S":""}</span><div class="awardWinnerIdentity">${winnerPeople.map(awardIdentityHTML).join("")}</div><div class="winnerStats">${awardWinnerStats(w,type)}</div><button class="btn primary awardCardAction" data-archive="${type}:${record.month}">View Full List</button><div class="awardInlineSlot" data-award-slot="${type}:${record.month}"></div>`:'<div class="awardNoRecord">No award record yet.</div>'}</article>`}
+function renderPotm(){
+ const latest=type=>archive.filter(r=>awardTypeOf(r)===type).sort((a,b)=>b.month.localeCompare(a.month))[0]||null;
+ const specialDefs=["playmaker","winger","midfielder","defensive_midfielder","defender","fullback"];
+ document.getElementById("currentPotm").innerHTML=`<div class="majorAwardGrid">${renderMajorWinner(latest("ballon"),"ballon","Player of the Month")}${renderMajorWinner(latest("soulier"),"soulier","Top Goal Scorer of the Month")}${renderMajorWinner(latest("gants"),"gants","Goalkeeper of the Month")}</div>`;
+ document.getElementById("otherPotm").innerHTML=`<div class="specialAwardGrid">${specialDefs.map(type=>renderSpecialAward(latest(type),type)).join("")}</div>`;
+ const order={ballon:0,soulier:1,gants:2,playmaker:3,winger:4,midfielder:5,defensive_midfielder:6,defender:7,fullback:8};
+ const cards=archive.slice().sort((a,b)=>b.month.localeCompare(a.month)||(order[awardTypeOf(a)]??99)-(order[awardTypeOf(b)]??99));
+ document.getElementById("archiveCount").textContent=`${cards.length} award record${cards.length===1?"":"s"}`;
+ document.getElementById("potmArchive").innerHTML=cards.length?cards.map(r=>{const type=awardTypeOf(r),wins=awardWinnersOf(r),winnerPeople=wins.map(name=>r.candidates?.find(p=>p.name===name)||{name}),w=winnerPeople[0]||r.candidates?.[0],special=! ["ballon","soulier","gants"].includes(type),detail=awardWinnerStats(w,type);return `<article class="archiveCard ${special?"specialArchive":"majorArchive"}"><h3>${esc(awardName(type))}</h3><div class="archiveWinner"><div><div class="awardWinnerIdentity">${winnerPeople.map(awardIdentityHTML).join("")||'<span class="awardNoRecord">No winner</span>'}</div><small>${esc(r.label)} · ${esc(detail)}</small></div></div><button class="btn" data-archive="${type}:${r.month}">View Full List</button></article>`}).join(""):'<div class="sectionNote">No award record yet.</div>';
+}
+function renderAwardWorkflow(){
+ const root=document.getElementById("awardWorkflowPreview");if(!root)return;
+ if(!pendingAwardDraft){root.innerHTML="";return}
+ const d=pendingAwardDraft,records=d.records||[],order=["ballon","soulier","gants","playmaker","winger","midfielder","defensive_midfielder","defender","fullback"];
+ const cards=order.map(type=>{const r=records.find(x=>x.type===type),list=(r?.candidates||[]).slice(),winnerNames=awardWinnersOf(r),winnerPeople=winnerNames.map(name=>list.find(p=>p.name===name)||{name}),w=winnerPeople[0]||list[0];
+  if(d.stage==="nominees") {const alphabetical=list.slice().sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:"base"}));return `<article class="awardWorkflowCard"><h4>${esc(awardName(type))} Nominees <span style="color:var(--muted);font-weight:600">(${type==="ballon"?10:3})</span></h4>${alphabetical.length?`<div class="awardNomineeList">${alphabetical.map((p,i)=>`<div class="awardNomineeRow"><span class="awardNomineeRank">${i+1}.</span>${awardIdentityHTML(p)}</div>`).join("")}</div>`:'<div class="awardWorkflowEmpty">No eligible nominees for this award.</div>'}</article>`}
+  return `<article class="awardWorkflowCard"><h4>${esc(awardName(type))}</h4>${w?`<span class="pill">${esc(d.label)} WINNER${winnerNames.length>1?"S":""}</span><div class="awardWinnerIdentity">${winnerPeople.map(awardIdentityHTML).join("")}</div><div class="winnerStats">${awardWinnerStats(w,type)}</div>`:'<div class="awardWorkflowEmpty">No qualifying winner.</div>'}<button class="btn gold" data-preview-full="${type}">View Full List</button></article>`
+ }).join("");
+ root.innerHTML=`<section class="awardWorkflowPreview"><div class="awardWorkflowHead"><div><div class="eyebrow">${d.stage==="nominees"?"NOMINEE REVIEW":"WINNER PREVIEW"}</div><h3 style="margin:4px 0">${esc(d.label)} · ${d.stage==="nominees"?"Nominees":"Winners"}</h3><div style="color:var(--muted);font-size:12px">${activeAccount==="account_1"?"Account 1":"Account 2"} · Unpublished preview</div></div><span class="pill">${d.stage==="nominees"?"Step 1 of 2":"Step 2 of 2"}</span></div><div class="awardWorkflowGrid">${cards}</div><div class="awardWorkflowActions">${d.stage==="nominees"?'<button class="btn gold" id="announceAwardWinners">Announce Winners</button>':'<button class="btn primary" id="publishAwardWinners">Publish Winners</button><button class="btn" id="backToAwardNominees">Back to Nominees</button>'}<button class="btn" id="discardAwardPreview">Discard Preview</button></div></section>`;
+}
+function announceAwardWinners(){if(!pendingAwardDraft)return;pendingAwardDraft.stage="winners";localStorage.setItem(PENDING_AWARDS_KEY+"_"+activeAccount,JSON.stringify(pendingAwardDraft));renderAwardWorkflow();document.getElementById("awardWorkflowPreview")?.scrollIntoView({behavior:"smooth",block:"start"})}
+function publishAwardWinners(){if(!adminSession||!pendingAwardDraft){alert("Sign in as admin and generate nominees first.");return}const d=pendingAwardDraft;if(d.stage!=="winners"){alert("Announce Winners and review the results before publishing.");return}if(!confirm(`Publish ${d.label} winners for ${activeAccount==="account_1"?"Account 1":"Account 2"}? This will update the public Awards section and award archive.`))return;archive=archive.filter(a=>a.month!==d.month).concat((d.records||[]).filter(r=>r.candidates?.length));baseline=d.baselineAfter||totals();baselineCloudUpdatedAt=new Date().toISOString();lastMonthlySnapshot=d.snapshot||{month:d.month,label:d.label,players:[]};localStorage.setItem("esdLastMonthlySnapshot_v1_"+activeAccount,JSON.stringify(lastMonthlySnapshot));localStorage.setItem(accountStorageKey(BASELINE),JSON.stringify(baseline));localStorage.setItem(accountStorageKey(ARCHIVE),JSON.stringify(archive));pendingAwardDraft=null;localStorage.removeItem(PENDING_AWARDS_KEY+"_"+activeAccount);persistSiteState();renderPotm();renderAwardWorkflow();alert(`${d.label} winners published successfully. The monthly baseline has now advanced.`)}
+function showPreviewFullList(type){const r=pendingAwardDraft?.records?.find(x=>x.type===type);if(!r)return;showAwardRecord(r)}
+function showAwardRecord(r){
+ const type=awardTypeOf(r),candidates=r.candidates||[],g=type==="gants",ballon=type==="ballon",limit=ballon?10:3,headers=g?["#","Player","Points"]:["#","Player","Matches","Goals","Assists","Points"];
+ const rows=candidates.slice(0,limit).map((p,i)=>{const rank=String(i+1);return `<tr><td>${rank}</td><td>${awardIdentityHTML(p)}</td>${g?`<td class="highlight">${Number(p.points||0).toFixed(2)}</td>`:`<td>${+p.addedMatches||0}</td><td>${+p.addedGoals||0}</td><td>${+p.addedAssists||0}</td><td class="highlight">${awardPoints(p,type)}</td>`}</tr>`}).join("");
+ const formula=g?"Points = 4 × [10 × Clean Sheet % + 20 × Save % + Saved per Match + Penalty Points]. Penalty Points = 0.25 when exactly 1 of 1–2 penalties is saved; otherwise (Penalty Save % × 2) + (Penalties Saved × 0.25). No Goals Conceded term.":ballon?"Points = (Goals + Assists) × 2. Existing eBallon d'Or ranking and formula are unchanged.":type==="soulier"?"Points = Goals × 2. Ranking: Goals → Assists → fewer Matches.":type==="playmaker"?"Points = Assists × 2. Ranking: Assists → Goals → fewer Matches.":"Points = (Goals + Assists) × 2. Ranking: Goal Contributions → Goals → Assists → fewer Matches.";
+ document.getElementById("archiveModalTitle").textContent=`${r.label} · ${awardName(type)} · Top ${limit}`;
+ document.getElementById("archiveModalBody").innerHTML=`<div class="tableWrap awardTableWrap"><table class="awardTable"><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}">No award record yet.</td></tr>`}</tbody></table></div><p class="sortHint">${formula} Monthly update-batch stats only.</p>`;
+ document.getElementById("archiveModal").classList.add("show");
+}
+function showArchive(key){const a=String(key).split(":"),type=a.length>1?a[0]:"ballon",month=a.length>1?a[1]:a[0],r=archive.find(x=>x.month===month&&awardTypeOf(x)===type)||pendingAwardDraft?.records?.find(x=>x.month===month&&awardTypeOf(x)===type);if(!r)return;showAwardRecord(r)}
+function showAwardHistory(type,playerName){
+ const wins=archive.filter(r=>awardTypeOf(r)===type&&awardWinnersOf(r).includes(playerName)).sort((a,b)=>b.month.localeCompare(a.month));
+ document.getElementById("archiveModalTitle").textContent=`${awardName(type)} · Award History`;
+ document.getElementById("archiveModalBody").innerHTML=wins.length?`<div class="tableWrap awardTableWrap"><table class="awardTable awardHistoryTable"><thead><tr><th>Month</th><th>Result</th></tr></thead><tbody>${wins.map(r=>`<tr><td>${esc(r.label)}</td><td class="highlight">Winner</td></tr>`).join("")}</tbody></table></div>`:'<div class="sectionNote">No award history found.</div>';
+ document.getElementById("archiveModal").classList.add("show");
+}
+
+
+
+
+document.getElementById("sectionNav").addEventListener("click",e=>{const b=e.target.closest("[data-section]");if(!b)return;currentSection=b.dataset.section;document.getElementById("search").value="";render()});document.getElementById("search").addEventListener("input",render);document.getElementById("sortBy").addEventListener("change",render);document.getElementById("sortDir").addEventListener("change",render);document.getElementById("tbody").addEventListener("click",e=>{const b=e.target.closest("[data-profile]");if(b)showProfile(b.dataset.profile)});document.getElementById("gkTbody").addEventListener("click",e=>{const b=e.target.closest("[data-profile]");if(b)showProfile(b.dataset.profile)});document.body.addEventListener("click",e=>{const h=e.target.closest("[data-award-history]");if(h){showAwardHistory(h.dataset.awardHistory,h.dataset.playerName);return}const pv=e.target.closest("[data-preview-full]");if(pv){showPreviewFullList(pv.dataset.previewFull);return}const b=e.target.closest("[data-archive]");if(b)showArchive(b.dataset.archive)});
+document.getElementById("closeProfile").onclick=()=>document.getElementById("profileModal").classList.remove("show");document.getElementById("compareBtn").onclick=()=>{fillComparisonSelects();document.getElementById("compareModal").classList.add("show")};document.getElementById("closeCompare").onclick=()=>document.getElementById("compareModal").classList.remove("show");[1,2].forEach(n=>{document.getElementById("compareSearch"+n).addEventListener("input",()=>{document.getElementById("comparePlayer"+n).value="";document.getElementById("comparisonResults").innerHTML="<div class=\"sectionNote\">Choose two different players to compare.</div>";showCompareSuggestions(n)});document.getElementById("compareSearch"+n).addEventListener("focus",()=>showCompareSuggestions(n));document.getElementById("compareSuggestions"+n).addEventListener("click",e=>{const b=e.target.closest("[data-player-index]");if(b)chooseComparedPlayer(n,+b.dataset.playerIndex)})});document.getElementById("closeArchive").onclick=()=>document.getElementById("archiveModal").classList.remove("show");document.getElementById("adminBtn").onclick=()=>{document.getElementById("adminModal").classList.add("show")};document.getElementById("closeAdmin").onclick=()=>document.getElementById("adminModal").classList.remove("show");
+document.getElementById("adminLogin").onclick=async()=>{if(!supabaseClient){alert("Supabase is not configured. Check supabase-config.js.");return}const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;if(!email||!password){alert("Enter your admin email and password.");return}const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){alert("Sign-in failed: "+error.message);return}adminSession=data.session;updateAuthUI();setCloudStatus("Signed in. Checking player and POTM cloud permissions…");try{await syncPlayersToCloud();try{await loadSiteStateFromCloud(true)}catch(stateErr){siteStateTableReady=false;setCloudStatus("Player sync is ready, but POTM state table needs the supplied SQL: "+stateErr.message);alert("Player sync is ready. Run the supplied SQL file in Supabase to enable cloud-synced POTM archive and baseline.");return}setCloudStatus("Connected · signed in as admin · player changes, Monthly award archive and baseline sync to Supabase.");alert("Signed in. Player data and POTM state can sync to Supabase.")}catch(e){setCloudStatus("Signed in, but database write permission is not ready: "+e.message);alert("Signed in, but write permission is not ready. Check the Supabase setup SQL and admin email.")}};
+document.getElementById("adminLogout").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();adminSession=null;updateAuthUI();setCloudStatus("Signed out. Public visitors can view data; editing is locked.")};
+handleImageUpload("fCardPhotoFile","cardPhoto");handleImageUpload("fPlayerPhotoFile","playerPhoto");
+async function uploadProfileImage(field,file){if(!adminSession){alert("Sign in as admin first.");return}const name=document.getElementById("profileName").textContent,p=players.find(x=>x.name===name);if(!p||!file)return;try{const data=await imageToDataURL(file);let url=data;if(supabaseClient){const path=`${encodeURIComponent(p.name).replace(/%/g,"_")}/${field}-${Date.now()}.jpg`,blob=await(await fetch(data)).blob(),up=await supabaseClient.storage.from("player-images").upload(path,blob,{contentType:"image/jpeg",upsert:true});if(up.error)throw new Error(up.error.message);url=supabaseClient.storage.from("player-images").getPublicUrl(path).data.publicUrl}p[field]=url;if(field==="cardPhoto")p.photo=url;save();render();showProfile(name);setCloudStatus("Photo saved to the player profile.")}catch(err){alert("Photo upload failed: "+err.message)}}
+document.getElementById("removeCardPhoto").onclick=()=>{const i=+document.getElementById("editPlayer").value;if(!players[i])return;players[i].cardPhoto="";players[i].photo="";save();render();document.getElementById("editPlayer").value=String(i);populateForm()};document.getElementById("removePlayerPhoto").onclick=()=>{const i=+document.getElementById("editPlayer").value;if(!players[i])return;players[i].playerPhoto="";save();render();document.getElementById("editPlayer").value=String(i);populateForm()};document.getElementById("editPlayer").addEventListener("change",populateForm);
+document.getElementById("savePlayer").onclick=()=>{if(!adminSession){alert("Sign in as admin first.");return}const i=+document.getElementById("editPlayer").value;if(!players[i])return;const name=document.getElementById("fName").value.trim();if(!name){alert("Enter a player name.");return}if(players.some((p,j)=>j!==i&&p.name.toLowerCase()===name.toLowerCase())){alert("A player with this name already exists.");return}const nums=["fMatches","fGoals","fAssists"].map(id=>Number(document.getElementById(id).value));if(nums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers.");return}const gkNums=["fShotsFaced","fGoalsSaved","fGoalsConceded","fCleanSheets","fPenaltiesFaced","fPenaltiesSaved"].map(id=>Number(document.getElementById(id).value));if(gkNums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers for goalkeeper stats.");return}const oldName=players[i].name;players[i]={...players[i],name,position:document.getElementById("fPosition").value||"",matches:nums[0],goals:nums[1],assists:nums[2],shotsFaced:gkNums[0],goalsSaved:gkNums[1],goalsConceded:gkNums[2],cleanSheets:gkNums[3],penaltiesFaced:gkNums[4],penaltiesSaved:gkNums[5],brace:activeAccount==="account_2"?Number(document.getElementById("fBrace").value)||0:players[i].brace||0,hatTrick:activeAccount==="account_2"?Number(document.getElementById("fHatTrick").value)||0:players[i].hatTrick||0,poker:activeAccount==="account_2"?Number(document.getElementById("fPoker").value)||0:players[i].poker||0,haul:activeAccount==="account_2"?Number(document.getElementById("fHaul").value)||0:players[i].haul||0,cardPhoto:players[i].cardPhoto||players[i].photo||"",playerPhoto:players[i].playerPhoto||"",photo:players[i].cardPhoto||players[i].photo||""};if(oldName!==name){baseline=baseline.map(b=>b.name===oldName?{...b,name}:b);archive=archive.map(a=>({...a,candidates:(a.candidates||[]).map(c=>c.name===oldName?{...c,name}:c),winners:(a.winners||[]).map(n=>n===oldName?name:n)}));saveArchive();saveBaseline()}save();fillEditor();chooseEditPlayer(i);render();alert("Player Stats Saved.")};
+document.getElementById("savePlayerName").onclick=()=>document.getElementById("savePlayer").click();
+document.getElementById("modeAddPlayer").onclick=()=>{if(!adminSession){alert("Sign in as admin first.");return}const form=document.getElementById("newPlayerForm");form.classList.remove("hidden");if(activeAccount==="account_2"){document.getElementById("newPlayerNameWrap").classList.remove("hidden");document.getElementById("newPlayerSaveWrap").classList.remove("hidden");document.getElementById("newPlayerName").focus()}else document.getElementById("newPlayerPosition").focus()};
+document.getElementById("newPlayerPosition").addEventListener("change",()=>{const chosen=!!document.getElementById("newPlayerPosition").value||activeAccount==="account_2";document.getElementById("newPlayerNameWrap").classList.toggle("hidden",!chosen);document.getElementById("newPlayerSaveWrap").classList.toggle("hidden",!chosen);if(chosen)document.getElementById("newPlayerName").focus();else document.getElementById("newPlayerName").value=""});
+document.getElementById("addPlayer").onclick=async()=>{if(!adminSession){alert("Sign in as admin first.");return}const position=document.getElementById("newPlayerPosition").value;if(activeAccount==="account_1"&&!positions.includes(position)){alert("Select a player position first.");document.getElementById("newPlayerPosition").focus();return}const name=document.getElementById("newPlayerName").value.trim();if(!name){alert("Enter the new player name.");document.getElementById("newPlayerName").focus();return}if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){alert("A player with this name already exists.");return}const freshPlayer={rank:players.length+1,name,position:position||"",matches:0,goals:0,assists:0,brace:0,hatTrick:0,poker:0,haul:0,photo:"",cardPhoto:"",playerPhoto:"",shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0};const freshBaseline={playerId:null,name,position:position||"",matches:0,goals:0,assists:0,shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0};players.push(freshPlayer);baseline.push(freshBaseline);render();fillEditor();const playerSynced=await save();if(!playerSynced){alert("Player was added locally, but Supabase player sync failed. Check the cloud status message before refreshing.");return}if(freshPlayer.id==null){alert("Player was saved locally, but no Supabase Player ID was returned. Baseline was not linked.");return}freshBaseline.playerId=freshPlayer.id;const baselineSynced=await saveBaseline();if(!baselineSynced){alert("Player was added, but Baseline cloud sync failed. Check the cloud status message before refreshing.");return}document.getElementById("newPlayerName").value="";document.getElementById("newPlayerPosition").value="";document.getElementById("newPlayerNameWrap").classList.add("hidden");document.getElementById("newPlayerSaveWrap").classList.add("hidden");document.getElementById("newPlayerForm").classList.add("hidden");chooseEditPlayer(players.indexOf(freshPlayer));alert("Player added successfully!")};
+document.getElementById("deletePlayer").onclick=async()=>{if(!adminSession){alert("Sign in as admin first.");return}const i=+document.getElementById("editPlayer").value;if(!players[i])return;const target=players[i];if(!confirm(`Delete ${target.name}?`))return;const n=target.name;players.splice(i,1);baseline=baseline.filter(b=>b.name!==n);archive=archive.map(a=>({...a,candidates:(a.candidates||[]).filter(c=>c.name!==n),winners:(a.winners||[]).filter(x=>x!==n)}));localStorage.setItem(accountStorageKey(BASELINE),JSON.stringify(baseline));saveArchive();const synced=await save();fillEditor();render();if(players.length)chooseEditPlayer(Math.min(i,players.length-1));if(synced)alert("Player deleted successfully.");else alert("Player removed locally, but cloud deletion failed. Check the cloud status message before refreshing.")};
+document.getElementById("editPlayerSearch").addEventListener("input",renderEditPlayerSuggestions);document.getElementById("editPlayerSearch").addEventListener("focus",renderEditPlayerSuggestions);document.getElementById("editPlayerSuggestions").addEventListener("click",e=>{const b=e.target.closest("[data-edit-player]");if(b)chooseEditPlayer(+b.dataset.editPlayer)});
+document.getElementById("generatePotm").onclick=generatePotm;
+document.getElementById("awardWorkflowPreview").addEventListener("click",e=>{if(e.target.closest("#announceAwardWinners"))announceAwardWinners();else if(e.target.closest("#publishAwardWinners"))publishAwardWinners();else if(e.target.closest("#backToAwardNominees")){if(pendingAwardDraft){pendingAwardDraft.stage="nominees";localStorage.setItem(PENDING_AWARDS_KEY+"_"+activeAccount,JSON.stringify(pendingAwardDraft));renderAwardWorkflow()}}else if(e.target.closest("#discardAwardPreview")){if(confirm("Discard this unpublished preview? Published awards will remain unchanged.")){pendingAwardDraft=null;localStorage.removeItem(PENDING_AWARDS_KEY+"_"+activeAccount);renderAwardWorkflow()}}});
+// Account switcher and Account 2 initial roster. Names are kept exactly as supplied.
+document.getElementById("accountTabs").addEventListener("click",e=>{const b=e.target.closest("[data-account]");if(b)switchAccount(b.dataset.account)});
+if(activeAccount==="account_2"&&!localStorage.getItem(accountStorageKey(STORAGE))){players=account2Names.map((name,i)=>({rank:i+1,name,position:"",matches:0,goals:0,assists:0,brace:0,hatTrick:0,poker:0,haul:0,photo:"",cardPhoto:"",playerPhoto:"",shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0}));localStorage.setItem(accountStorageKey(STORAGE),JSON.stringify(players));}
+// Set the month selector to the current month; user can select any month label for the award.
+const now=new Date();document.getElementById("potmMonth").value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;refreshMonthlySnapshotFromBaseline();updateAuthUI();render();initializeSupabase();
+
+// ===== Nationality, country filtering, and monthly snapshot isolation =====
+function countryFlag(code){
+ if(!code)return "";
+ const subdivisionFlags={"GB-ENG":"\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}","GB-SCT":"\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}","GB-WLS":"\u{1F3F4}\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}","GB-NIR":"\u{1F3F4}\u{E0067}\u{E0062}\u{E006E}\u{E0072}\u{E0072}\u{E007F}"};
+ if(subdivisionFlags[code])return subdivisionFlags[code];
+ return String.fromCodePoint(...code.toUpperCase().split("").map(c=>127397+c.charCodeAt(0)));
+}
+function countryFlagHTML(code){
+ if(code==="GB-NIR"){
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60"><rect width="120" height="60" fill="#fff"/><path d="M0 25h120v10H0zM55 0h10v60H55z" fill="#c8102e"/><path d="M60 8 66 19 79 19 69 28 73 42 60 34 47 42 51 28 41 19 54 19Z" fill="#fff" stroke="#c8102e" stroke-width="2" stroke-linejoin="round"/><path d="M54 37V27q0-3 3-3t3 3v-7q0-3 3-3t3 3v8l2-3q2-2 4 0t0 4l-4 10q-2 4-6 4h-3q-5 0-5-5Z" fill="#c8102e" stroke="#a20d25" stroke-width=".8" stroke-linejoin="round"/><path d="M52 16h16l-2-4H54zM54 11l2-5 4 4 4-4 2 5Z" fill="#d4a017" stroke="#a87908" stroke-width=".8"/><path d="M51 16h18v2H51z" fill="#d4a017"/></svg>`;
+  return `<img class="countryFlagImage" src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="Northern Ireland flag">`;
+ }
+ return esc(countryFlag(code));
+}
+function countryByName(name){const q=String(name||"").trim().toLocaleLowerCase();return ESD_COUNTRIES.find(c=>c[1].toLocaleLowerCase()===q)||null}
+function countryDisplay(p){const c=p?.nationality?countryByName(p.nationality):null;return c?`${countryFlag(c[0])} ${c[1]}`:""}
+function countryDisplayHTML(p){const c=p?.nationality?countryByName(p.nationality):null;return c?`${countryFlagHTML(c[0])} ${esc(c[1])}`:""}
+function ordinal(n){const v=n%100;if(v>=11&&v<=13)return n+"th";switch(n%10){case 1:return n+"st";case 2:return n+"nd";case 3:return n+"rd";default:return n+"th"}}
+async function loadSiteStateFromCloud(migrateIfEmpty=false){
+ if(!supabaseClient)return false;
+ const {data,error}=await supabaseClient.from("site_state").select("state_key,state_value,updated_at");if(error)throw error;
+ siteStateTableReady=true;const state=Object.fromEntries((data||[]).map(r=>[r.state_key,r.state_value]));
+ const baselineRow=(data||[]).find(r=>r.state_key===stateCloudKey("baseline"));
+ if(Array.isArray(state[stateCloudKey("baseline")])){baseline=state[stateCloudKey("baseline")];baselineCloudUpdatedAt=baselineRow?.updated_at||null;}else if(migrateIfEmpty&&players.length===0){baseline=[];baselineCloudUpdatedAt=null;}
+ let repairedBaseline=false;
+ if(Array.isArray(baseline)&&baseline.length&&baselineCloudUpdatedAt){for(const p of players){if(!findPlayerRecord(baseline,p)&&p.createdAt&&new Date(p.createdAt)>new Date(baselineCloudUpdatedAt)){baseline.push({playerId:p.id??null,name:p.name,position:p.position??"",matches:0,goals:0,assists:0,shotsFaced:0,goalsSaved:0,goalsConceded:0,cleanSheets:0,penaltiesFaced:0,penaltiesSaved:0});repairedBaseline=true;}}}
+ if(Array.isArray(state[stateCloudKey("potm_archive")]))archive=state[stateCloudKey("potm_archive")];
+ columnLabels={...DEFAULT_COLUMN_LABELS,...(state[stateCloudKey("column_labels")]||{})};localStorage.setItem(accountStorageKey(LABELS_KEY),JSON.stringify(columnLabels));
+ if(state[stateCloudKey("last_monthly_snapshot")]&&typeof state[stateCloudKey("last_monthly_snapshot")]==="object"&&Object.keys(state[stateCloudKey("last_monthly_snapshot")]).length){lastMonthlySnapshot=state[stateCloudKey("last_monthly_snapshot")];localStorage.setItem("esdLastMonthlySnapshot_v1_"+activeAccount,JSON.stringify(lastMonthlySnapshot));}
+ if(state[stateCloudKey("monthly_state_backup")]&&typeof state[stateCloudKey("monthly_state_backup")] === "object"){lastMonthlyStateBackup=state[stateCloudKey("monthly_state_backup")];localStorage.setItem("esdMonthlyStateBackup_v1_"+activeAccount,JSON.stringify(lastMonthlyStateBackup));}
+ if(!Array.isArray(state[stateCloudKey("baseline")])&&Array.isArray(lastMonthlyStateBackup?.baseline)&&lastMonthlyStateBackup.baseline.length){baseline=lastMonthlyStateBackup.baseline;baselineCloudUpdatedAt=lastMonthlyStateBackup.savedAt||null;repairedBaseline=true;}
+ let refreshedMonthlySnapshot=false;
+ // Recalculate Snapshot with the same baseline-delta logic for both accounts.
+ refreshMonthlySnapshotFromBaseline();
+ refreshedMonthlySnapshot=true;
+ localStorage.setItem(accountStorageKey(BASELINE),JSON.stringify(baseline));localStorage.setItem(accountStorageKey(ARCHIVE),JSON.stringify(archive));
+ if((repairedBaseline||refreshedMonthlySnapshot||(migrateIfEmpty&&players.length===0))&&adminSession)await syncSiteStateToCloud();renderPotm();return true;
+}
+function syncSiteStateToCloud(){
+ if(!supabaseClient||!adminSession)return Promise.resolve();
+ siteStateSyncQueue=siteStateSyncQueue.catch(()=>{}).then(async()=>{
+  const rows=[{state_key:stateCloudKey("baseline"),state_value:baseline},{state_key:stateCloudKey("potm_archive"),state_value:archive},{state_key:stateCloudKey("column_labels"),state_value:columnLabels},{state_key:stateCloudKey("last_monthly_snapshot"),state_value:lastMonthlySnapshot||{}},{state_key:stateCloudKey("monthly_state_backup"),state_value:lastMonthlyStateBackup||{}}];
+  const {error}=await supabaseClient.from("site_state").upsert(rows,{onConflict:"state_key"});if(error)throw error;siteStateTableReady=true;
+ });return siteStateSyncQueue;
+}
+function setupCountryDropdown(inputId,rootId,menuId,onSelect){
+ const input=document.getElementById(inputId),root=document.getElementById(rootId),menu=document.getElementById(menuId),toggle=root.querySelector(".countrySelectToggle");
+ const close=()=>{root.classList.remove("open");input.setAttribute("aria-expanded","false")};
+ const draw=()=>{
+  const q=input.value.trim().toLocaleLowerCase();
+  const matches=ESD_COUNTRIES.filter(c=>!q||c[1].toLocaleLowerCase().includes(q));
+  menu.innerHTML=matches.length?matches.map(c=>`<button type="button" class="countrySelectOption" role="option" data-country="${esc(c[1])}">${countryFlagHTML(c[0])}<span>${esc(c[1])}</span></button>`).join(""):'<div class="countrySelectEmpty">No matching country</div>';
+ };
+ const open=()=>{draw();root.classList.add("open");input.setAttribute("aria-expanded","true")};
+ input.addEventListener("focus",open);input.addEventListener("click",open);input.addEventListener("input",()=>{open();onSelect(null)});
+ toggle.addEventListener("click",()=>{if(root.classList.contains("open")){close()}else{input.focus();open()}});
+ menu.addEventListener("pointerdown",e=>{if(e.target.closest("[data-country]"))e.preventDefault()});
+ menu.addEventListener("click",e=>{const option=e.target.closest("[data-country]");if(!option)return;input.value=option.dataset.country;close();onSelect(option.dataset.country)});
+ input.addEventListener("keydown",e=>{if(e.key==="Escape"){close();return}if(e.key==="ArrowDown"){e.preventDefault();open();const first=menu.querySelector("button");if(first)first.focus()}});
+ menu.addEventListener("keydown",e=>{if(e.key==="Escape"){close();input.focus()}});
+ document.addEventListener("pointerdown",e=>{if(!root.contains(e.target))close()});
+}
+function countryMarkup(p){const label=countryDisplayHTML(p);return label?`<span class="countryMark">${label}</span>`:""}
+function render(){
+ renderNav();const isGK=currentSection===positions[6],isMain=currentSection==="Main Ranking";
+ document.getElementById("leaderboardTitle").childNodes[0].textContent=currentSection+" ";
+ document.getElementById("goalkeeperNote").classList.toggle("hidden",!isGK);document.getElementById("tableContainer").classList.toggle("hidden",isGK);
+ const search=(document.getElementById("search").value||"").trim().toLowerCase(),countryQ=(document.getElementById("countryFilter").value||"").trim();
+ const outCols=[["rank","#",null],["name","Player","name"],["matches","Matches","matches"],["goals","Goals","goals"],["assists","Assists","assists"],["contributions","Goal Contributions","contributions"],["goalRatio","Goal Ratio","goalRatio"],["assistRatio","Assist Ratio","assistRatio"],["gcr","Goal Contribution Ratio","gcr"],["profile","Profile",null]];
+ const gkCols=[["rank","Sr No.",null],["name","Player","name"],["matches","Matches Played","matches"],["shotsFaced","Shots Faced","shotsFaced"],["goalsSaved","Saved","goalsSaved"],["goalsConceded","Goals Conceded","goalsConceded"],["savePct","Save %","savePct"],["concedingPct","Goals Concede %","concedingPct"],["cleanSheets","Clean Sheets","cleanSheets"],["cleanSheetPct","Clean Sheet %","cleanSheetPct"],["shotsPerMatch","Shots Faced per Match","shotsPerMatch"],["savesPerMatch","Saved per Match","savesPerMatch"],["concededPerMatch","Goals Conceded per Match","concededPerMatch"],["penaltiesFaced","Penalties Faced","penaltiesFaced"],["penaltiesSaved","Penalties Saved","penaltiesSaved"],["penaltySavePct","Penalty Save %","penaltySavePct"],["profile","Profile",null]];
+ const account2Cols=activeAccount==="account_2"?[...outCols.slice(0,6),["brace","Braces","brace"],["hatTrick","Hat-tricks","hatTrick"],["poker","Pokers","poker"],["haul","Hauls","haul"],...outCols.slice(6)]:outCols;
+ const cols=isGK?gkCols:account2Cols,sortSel=document.getElementById("sortBy"),oldSort=sortSel.value,labelFor=(k,d)=>columnLabels[k]||d;
+ sortSel.innerHTML=cols.filter(c=>c[2]).map(c=>`<option value="${c[0]}">${esc(labelFor(c[0],c[1]))}${(isGK&&c[0]==="savePct")||(!isGK&&c[0]==="goals")?" (default)":""}</option>`).join("");sortSel.value=cols.some(c=>c[0]===oldSort)?oldSort:(isGK?"savePct":"goals");
+ const raw=players.filter(p=>isMain?(p.position||"")!==positions[6]:p.position===currentSection).filter(p=>p.name.toLowerCase().includes(search)).filter(p=>!countryQ||p.nationality===countryQ);
+ const getGK=p=>{const m=+p.matches||0,sf=+p.shotsFaced||0,sv=+p.goalsSaved||0,gc=+p.goalsConceded||0,cs=+p.cleanSheets||0,pf=+p.penaltiesFaced||0,ps=+p.penaltiesSaved||0;return {...p,savePct:sf?sv/sf*100:0,concedingPct:sf?gc/sf*100:0,cleanSheetPct:m?cs/m*100:0,shotsPerMatch:m?sf/m:0,savesPerMatch:m?sv/m:0,concededPerMatch:m?gc/m:0,penaltySavePct:pf?ps/pf*100:0}};
+ const by=sortSel.value,dir=document.getElementById("sortDir").value==="asc"?1:-1,arr=(isGK?raw.map(getGK):raw.map(computed)).sort((a,b)=>{const av=by==="name"?a.name:(+a[by]||0),bv=by==="name"?b.name:(+b[by]||0);return typeof av==="string"?dir*av.localeCompare(bv):dir*(av-bv)});
+ const headers=(table,cs)=>table.querySelector("thead").innerHTML="<tr>"+cs.map(c=>`<th>${esc(labelFor(c[0],c[1]))}</th>`).join("");
+ if(isGK){headers(document.querySelector("#goalkeeperNote table"),gkCols);document.getElementById("gkTbody").innerHTML=arr.map((p,i)=>`<tr><td class="rank">${i+1}</td><td><div class="playerCell">${avatarHTML(p)}<span class="playerMeta"><span class="playerName">${esc(p.name)}</span>${countryMarkup(p)}</span></div></td><td class="num">${p.matches||0}</td><td class="num">${p.shotsFaced||0}</td><td class="num highlight">${p.goalsSaved||0}</td><td class="num">${p.goalsConceded||0}</td><td class="num">${p.savePct.toFixed(2)}%</td><td class="num">${p.concedingPct.toFixed(2)}%</td><td class="num">${p.cleanSheets||0}</td><td class="num">${p.cleanSheetPct.toFixed(2)}%</td><td class="num">${p.shotsPerMatch.toFixed(2)}</td><td class="num">${p.savesPerMatch.toFixed(2)}</td><td class="num">${p.concededPerMatch.toFixed(2)}</td><td class="num">${p.penaltiesFaced||0}</td><td class="num">${p.penaltiesSaved||0}</td><td class="num">${p.penaltySavePct.toFixed(2)}%</td><td><button class="viewBtn" data-profile="${esc(p.name)}">View ↗</button></td></tr>`).join("");document.getElementById("gkEmpty").classList.toggle("hidden",arr.length>0);document.getElementById("countLabel").textContent=`(${arr.length} goalkeepers)`}
+ else{headers(document.querySelector("#tableContainer table"),account2Cols);document.getElementById("tbody").innerHTML=arr.map((p,i)=>`<tr><td class="rank">${i+1}</td><td><div class="playerCell">${avatarHTML(p)}<span class="playerMeta"><span class="playerName">${esc(p.name)}</span>${countryMarkup(p)}</span></div></td><td class="num">${p.matches}</td><td class="num highlight">${p.goals}</td><td class="num">${p.assists}</td><td class="num">${p.contributions}</td>${activeAccount==="account_2"?`<td class="num">${p.brace||0}</td><td class="num">${p.hatTrick||0}</td><td class="num">${p.poker||0}</td><td class="num">${p.haul||0}</td>`:""}<td class="num">${p.goalRatio.toFixed(2)}</td><td class="num">${p.assistRatio.toFixed(2)}</td><td class="num highlight">${p.gcr.toFixed(2)}</td><td><button class="viewBtn" data-profile="${esc(p.name)}">View ↗</button></td></tr>`).join("");document.getElementById("empty").classList.toggle("hidden",arr.length>0);document.getElementById("countLabel").textContent=`(${arr.length} players)`}
+ const top=players.filter(p=>(p.position||positions[0])!==positions[6]).map(computed).sort((a,b)=>b.goals-a.goals).slice(0,3),assistTop=players.filter(p=>(p.position||positions[0])!==positions[6]).map(computed).sort((a,b)=>b.assists-a.assists).slice(0,3);
+ const spot=(list,key,label)=>list.map((p,i)=>`<div class="spotlightCard"><div class="spotlightRank">${i+1}.</div><div class="avatar">${p.playerPhoto?`<img src="${esc(p.playerPhoto)}" alt="${esc(p.name)} photo">`:esc(initials(p.name))}</div><div><div class="spotName">${esc(p.name)}</div>${countryMarkup(p)}<div class="spotMeta">Matches: ${p.matches}</div></div><div class="spotGoals">${p[key]}<small>${label}</small></div></div>`).join("");
+ document.getElementById("spotlight").innerHTML=spot(top,"goals","GOALS");document.getElementById("assistSpotlight").innerHTML=spot(assistTop,"assists","ASSISTS");
+ fillEditor();renderPotm();
+}
+function resetPlayerEditor(){
+ const ids=["fName","fNationality","fMatches","fGoals","fAssists","fBrace","fHatTrick","fPoker","fHaul","fShotsFaced","fGoalsSaved","fGoalsConceded","fCleanSheets","fPenaltiesFaced","fPenaltiesSaved"];ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value=""});
+ document.getElementById("editPlayer").value="";document.getElementById("editPlayerSearch").value="";document.getElementById("editPlayerSuggestions").innerHTML="";document.getElementById("editPlayerSuggestions").style.display="none";document.getElementById("fPosition").value="";document.getElementById("nationalityPreview").innerHTML="";document.getElementById("gkFields").classList.add("hidden");document.getElementById("gkFieldsLabel").classList.add("hidden");document.getElementById("account2Fields").style.display="none";document.getElementById("account2PositionField").style.display="none";setPreview("cardPreviewWrap","","Player card preview");setPreview("playerPreviewWrap","","Player photo preview");document.getElementById("fCardPhotoFile").value="";document.getElementById("fPlayerPhotoFile").value="";document.getElementById("savePlayer").disabled=true;document.getElementById("deletePlayer").disabled=true;
+}
+function populateForm(){
+ const selected=document.getElementById("editPlayer").value,p=selected===""?null:players[Number(selected)];if(!p){resetPlayerEditor();return;}document.getElementById("savePlayer").disabled=!adminSession;document.getElementById("deletePlayer").disabled=!adminSession;
+ document.getElementById("fName").value=p.name;document.getElementById("fMatches").value=p.matches;document.getElementById("fGoals").value=p.goals;document.getElementById("fAssists").value=p.assists;
+ document.getElementById("fNationality").value=p.nationality||"";refreshNationalityPreview();
+ document.getElementById("account2Fields").style.display=activeAccount==="account_2"?"grid":"none";document.getElementById("account2PositionField").style.display="grid";document.getElementById("fPosition").value=p.position||"";
+ ["Brace","HatTrick","Poker","Haul"].forEach(k=>{const id="f"+k,prop=k[0].toLowerCase()+k.slice(1);document.getElementById(id).value=+p[prop]||0});
+ ["ShotsFaced","GoalsSaved","GoalsConceded","CleanSheets","PenaltiesFaced","PenaltiesSaved"].forEach(k=>{const key=k[0].toLowerCase()+k.slice(1);document.getElementById("f"+k).value=+p[key]||0});
+ const gk=(p.position||positions[0])===positions[6];document.getElementById("gkFields").classList.toggle("hidden",!gk);document.getElementById("gkFieldsLabel").classList.toggle("hidden",!gk);
+ setPreview("cardPreviewWrap",p.cardPhoto||p.photo||"","Player card preview");setPreview("playerPreviewWrap",p.playerPhoto||"","Player photo preview");document.getElementById("fCardPhotoFile").value="";document.getElementById("fPlayerPhotoFile").value="";
+}
+function eligibleAwardTypesForPlayer(p){
+ const position=p.position||positions[0];if(position===positions[6])return ["gants"];
+ const types=["ballon","soulier","playmaker"];
+ if(position===positions[1])types.push("winger");
+ else if(position===positions[2])types.push("midfielder");
+ else if(position===positions[3])types.push("defensive_midfielder");
+ else if(position===positions[5])types.push("defender");
+ else if(position===positions[4])types.push("fullback");
+ return types;
+}
+function showProfile(name){
+ const p=computed(players.find(x=>x.name===name));if(!p)return;const g=(p.position||positions[0])===positions[6],card=p.cardPhoto||p.photo||"",playerPic=p.playerPhoto||"",av=document.getElementById("profileAvatar");
+ av.innerHTML=playerPic?`<img src="${esc(playerPic)}" alt="${esc(p.name)} player photo">`:esc(initials(p.name));document.getElementById("profileCardImage").innerHTML=photoPanel(card,p.name+" player card");document.getElementById("profileName").textContent=p.name;const countryLabel=countryDisplayHTML(p);document.getElementById("profileCountry").innerHTML=`Country: ${countryLabel||"Country not set"}`;
+ const profileAwards=eligibleAwardTypesForPlayer(p).map(type=>({type,records:archive.filter(r=>awardTypeOf(r)===type&&awardWinnersOf(r).includes(p.name))})).filter(x=>x.records.length);
+ document.getElementById("profileAwards").innerHTML=`<section class="profileAwardsCard"><h3>Awards &amp; Honours</h3>${profileAwards.length?`<div class="profileAwardsTableWrap"><table class="profileAwardsTable"><thead><tr><th>Award</th><th>Wins</th></tr></thead><tbody>${profileAwards.map(x=>`<tr><td><button type="button" class="profileAwardLink ${["ballon","soulier","gants"].includes(x.type)?"":"special"}" data-award-history="${x.type}" data-player-name="${esc(p.name)}">${esc(awardName(x.type))}</button></td><td>${x.records.length}</td></tr>`).join("")}</tbody></table></div>`:'<div class="profileAwardsEmpty">No Awards Won Yet</div>'}</section>`;
+ const m=+p.matches||0,sf=+p.shotsFaced||0,sv=+p.goalsSaved||0,gc=+p.goalsConceded||0,cs=+p.cleanSheets||0,pf=+p.penaltiesFaced||0,ps=+p.penaltiesSaved||0;
+ const gkStats=[["Total Matches",m],["Shots Faced",sf],["Saved",sv],["Goals Conceded",gc],["Save %",sf?(sv/sf*100).toFixed(2)+"%":"—"],["Goals Concede %",sf?(gc/sf*100).toFixed(2)+"%":"—"],["Clean Sheets",cs],["Clean Sheet %",m?(cs/m*100).toFixed(2)+"%":"—"],["Shots Faced per Match",m?(sf/m).toFixed(2):"0.00"],["Saved per Match",m?(sv/m).toFixed(2):"0.00"],["Goals Conceded per Match",m?(gc/m).toFixed(2):"0.00"],["Penalties Faced",pf],["Penalties Saved",ps],["Penalty Save %",pf?(ps/pf*100).toFixed(2)+"%":"—"]];
+ const stats=g?gkStats:[["Total Matches",p.matches],["Total Goals",p.goals],["Total Assists",p.assists],["Goal Contributions",p.contributions],...(activeAccount==="account_2"?[["Braces",p.brace||0],["Hat-tricks",p.hatTrick||0],["Pokers",p.poker||0],["Hauls",p.haul||0]]:[]),["Goal Ratio",p.goalRatio.toFixed(2)],["Assist Ratio",p.assistRatio.toFixed(2)],["Goal Contribution Ratio",p.gcr.toFixed(2)]];
+ document.getElementById("profileStats").innerHTML=stats.map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("");
+ let st=findPlayerRecord(lastMonthlySnapshot?.players||[],p);if(!st){const last=archive.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(r=>({...r,stat:(r.candidates||[]).find(c=>normalizedPlayerName(c.name)===normalizedPlayerName(p.name))})).find(r=>r.stat);st=last?.stat||null}
+ const has=!!st;
+ document.getElementById("profileRecent").innerHTML=has?`<section class="panel" style="margin:16px 0 0"><h3 style="margin:0 0 10px">Last ${Math.max(0,+st.addedMatches||0)} Matches</h3><div class="detailGrid">${(g?[["Shots Faced",st.addedShotsFaced||0],["Saved",st.addedGoalsSaved||0],["Goals Conceded",st.addedGoalsConceded||0],["Clean Sheets",st.addedCleanSheets||0],["Penalties Saved",st.addedPenaltiesSaved||0]]:[["Goals",st.addedGoals||0],["Assists",st.addedAssists||0],["Goal Contributions",st.addedContributions||0]]).map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><strong>${v}</strong></div>`).join("")}</div></section>`:activeAccount==="account_2"?'<div class="sectionNote" style="margin-top:16px">No monthly update snapshot has been saved for this player yet.</div>':'<div class="sectionNote" style="margin-top:16px">No new stats since the previous saved baseline yet. Update the player totals to show the latest match interval here.</div>';
+ document.getElementById("profileModal").classList.add("show");
+}
+function comparisonRows(p){
+ const m=+p.matches||0,g=+p.goals||0,a=+p.assists||0,sf=+p.shotsFaced||0,sv=+p.goalsSaved||0,gc=+p.goalsConceded||0,cs=+p.cleanSheets||0,pf=+p.penaltiesFaced||0,ps=+p.penaltiesSaved||0,isGK=(p.position||positions[0])===positions[6],label=k=>columnLabels[k]||DEFAULT_COLUMN_LABELS[k]||k;
+ return isGK?[[label("matches"),m,"high"],[label("shotsFaced"),sf,"high"],[label("goalsSaved"),sv,"high"],[label("goalsConceded"),gc,"low"],[label("savePct"),sf?+(sv/sf*100).toFixed(2):null,"high",sf?(sv/sf*100).toFixed(2)+"%":"—"],[label("concedingPct"),sf?+(gc/sf*100).toFixed(2):null,"low",sf?(gc/sf*100).toFixed(2)+"%":"—"],[label("cleanSheets"),cs,"high"],[label("cleanSheetPct"),m?+(cs/m*100).toFixed(2):null,"high",m?(cs/m*100).toFixed(2)+"%":"—"],[label("shotsPerMatch"),m?+(sf/m).toFixed(2):0,"high"],[label("savesPerMatch"),m?+(sv/m).toFixed(2):0,"high"],[label("concededPerMatch"),m?+(gc/m).toFixed(2):0,"low"],[label("penaltiesFaced"),pf,"high"],[label("penaltiesSaved"),ps,"high"],[label("penaltySavePct"),pf?+(ps/pf*100).toFixed(2):null,"high",pf?(ps/pf*100).toFixed(2)+"%":"—"]]:
+ [[label("matches"),m,"high"],[label("goals"),g,"high"],[label("assists"),a,"high"],[label("contributions"),g+a,"high"],[label("goalRatio"),+ratio(g,m).toFixed(2),"high"],[label("assistRatio"),+ratio(a,m).toFixed(2),"high"],[label("gcr"),+ratio(g+a,m).toFixed(2),"high"],...(activeAccount==="account_2"?[["Braces",+p.brace||0,"high"],["Hat-tricks",+p.hatTrick||0,"high"],["Pokers",+p.poker||0,"high"],["Hauls",+p.haul||0,"high"]]:[]),["eBallon d'Or Wins",archive.filter(r=>(r.type||"ballon")==="ballon"&&(r.winners||[]).includes(p.name)).length,"high"]];
+}
+function renderComparison(){
+ const i=+document.getElementById("comparePlayer1").value,j=+document.getElementById("comparePlayer2").value,A=players[i],B=players[j],root=document.getElementById("comparisonResults");
+ if(!A||!B||i===j){root.innerHTML='<div class="sectionNote">Choose two different players.</div>';return}
+ const ga=(A.position||positions[0])===positions[6],gb=(B.position||positions[0])===positions[6];if(ga!==gb){root.innerHTML='<div class="sectionNote">Compare two outfield players or two goalkeepers. Their stat types cannot be mixed.</div>';return}
+ const ar=comparisonRows(A),br=comparisonRows(B),pic=p=>avatarHTML(p,"avatar leaderboardAvatar");
+ root.innerHTML=`<div class="tableWrap"><table class="comparisonTable"><thead><tr><th>STATISTICS</th><th><div class="comparePlayerHead">${pic(A)}<strong>${esc(A.name)}</strong>${countryMarkup(A)}</div></th><th><div class="comparePlayerHead">${pic(B)}<strong>${esc(B.name)}</strong>${countryMarkup(B)}</div></th></tr></thead><tbody>${ar.map((r,k)=>{const v1=r[1],v2=br[k][1],direction=r[2]||"high",numeric=typeof v1==="number"&&typeof v2==="number"&&v1!==null&&v2!==null&&v1!==v2,w=numeric?(direction==="low"?(v1<v2?1:2):(v1>v2?1:2)):0,display1=r[3]??v1,display2=br[k][3]??v2;return `<tr><td style="text-align:left;white-space:normal">${esc(r[0])}</td><td class="${w===1?"highlight":""}">${esc(display1)}</td><td class="${w===2?"highlight":""}">${esc(display2)}</td></tr>`}).join("")}</tbody></table></div><p style="color:var(--muted);font-size:12px;margin:10px 0 0">Neon highlighting marks the better value for each statistic. Higher is better for positive performance values; lower is better for goals conceded and goals conceded per match.</p>`;
+}
+
+
+function rowToPlayer(r){return {id:r.id,createdAt:r.created_at||null,name:r.name,nationality:r.nationality||"",position:r.position??(activeAccount==="account_2"?"":positions[0]),matches:+r.matches_played||0,goals:+r.goals||0,assists:+r.assists||0,cardPhoto:r.card_image_url||"",photo:r.card_image_url||"",playerPhoto:r.player_image_url||"",shotsFaced:+r.shots_faced||0,goalsSaved:+r.goals_saved||0,goalsConceded:+r.goals_conceded||0,cleanSheets:+r.clean_sheets||0,penaltiesFaced:+r.penalties_faced||0,penaltiesSaved:+r.penalties_saved||0,brace:+r.brace||0,hatTrick:+r.hat_trick||0,poker:+r.poker||0,haul:+r.haul||0,accountId:r.account_id||activeAccount}}
+function playerToRow(p){return {account_id:activeAccount,name:p.name,nationality:p.nationality||null,position:p.position??"",brace:+p.brace||0,hat_trick:+p.hatTrick||0,poker:+p.poker||0,haul:+p.haul||0,matches_played:+p.matches||0,goals:+p.goals||0,assists:+p.assists||0,card_image_url:p.cardPhoto||p.photo||null,player_image_url:p.playerPhoto||null,shots_faced:+p.shotsFaced||0,goals_saved:+p.goalsSaved||0,goals_conceded:+p.goalsConceded||0,clean_sheets:+p.cleanSheets||0,penalties_faced:+p.penaltiesFaced||0,penalties_saved:+p.penaltiesSaved||0,updated_at:new Date().toISOString()}}
+function refreshNationalityPreview(){
+ const name=document.getElementById("fNationality").value.trim(),c=countryByName(name);
+ document.getElementById("nationalityPreview").innerHTML=c?`${countryFlagHTML(c[0])} ${esc(c[1])}`:"";
+}
+
+// Nationality persistence on Admin Save.
+document.getElementById("savePlayer").onclick=async()=>{
+ if(!adminSession){alert("Sign in as admin first.");return}
+ const selectedIndex=document.getElementById("editPlayer").value;if(selectedIndex==="")return;const i=Number(selectedIndex);if(!players[i])return;
+ const name=document.getElementById("fName").value.trim();if(!name){alert("Enter a player name.");return}
+ if(players.some((p,j)=>j!==i&&p.name.toLowerCase()===name.toLowerCase())){alert("A player with this name already exists.");return}
+ const nums=["fMatches","fGoals","fAssists"].map(id=>Number(document.getElementById(id).value));
+ if(nums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers.");return}
+ const gkNums=["fShotsFaced","fGoalsSaved","fGoalsConceded","fCleanSheets","fPenaltiesFaced","fPenaltiesSaved"].map(id=>Number(document.getElementById(id).value));
+ if(gkNums.some(n=>!Number.isFinite(n)||n<0||!Number.isInteger(n))){alert("Enter valid non-negative whole numbers for goalkeeper stats.");return}
+ const old={...players[i]},country=document.getElementById("fNationality").value.trim(),selected=country?countryByName(country):null;
+ if(country&&!selected){alert("Select a country from the searchable country list, or clear the field.");return}
+ backupMonthlyStateBeforeSave();
+ const newP={...old,name,nationality:selected?selected[1]:"",position:document.getElementById("fPosition").value||"",matches:nums[0],goals:nums[1],assists:nums[2],shotsFaced:gkNums[0],goalsSaved:gkNums[1],goalsConceded:gkNums[2],cleanSheets:gkNums[3],penaltiesFaced:gkNums[4],penaltiesSaved:gkNums[5],brace:activeAccount==="account_2"?Number(document.getElementById("fBrace").value)||0:old.brace||0,hatTrick:activeAccount==="account_2"?Number(document.getElementById("fHatTrick").value)||0:old.hatTrick||0,poker:activeAccount==="account_2"?Number(document.getElementById("fPoker").value)||0:old.poker||0,haul:activeAccount==="account_2"?Number(document.getElementById("fHaul").value)||0:old.haul||0,cardPhoto:old.cardPhoto||old.photo||"",playerPhoto:old.playerPhoto||"",photo:old.cardPhoto||old.photo||""};
+ players[i]=newP;
+ if(old.name!==name){baseline=baseline.map(b=>normalizedPlayerName(b.name)===normalizedPlayerName(old.name)?{...b,name,playerId:newP.id??b.playerId??null}:b);if(lastMonthlySnapshot?.players)lastMonthlySnapshot.players=lastMonthlySnapshot.players.map(c=>normalizedPlayerName(c.name)===normalizedPlayerName(old.name)?{...c,name,playerId:newP.id??c.playerId??null}:c);archive=archive.map(a=>({...a,candidates:(a.candidates||[]).map(c=>c.name===old.name?{...c,name}:c),winners:(a.winners||[]).map(n=>n===old.name?name:n)}));saveArchive()}
+ refreshMonthlySnapshotFromBaseline();
+ const synced=await save();
+ let snapshotSynced=true;if(synced&&supabaseClient&&adminSession){try{await syncSiteStateToCloud()}catch(e){snapshotSynced=false;console.error(e);setCloudStatus("Player stats saved, but monthly snapshot cloud sync failed: "+(e.message||e))}}
+ fillEditor();resetPlayerEditor();render();
+ if(synced&&snapshotSynced)alert("Player Stats Saved.");else alert("Player Stats saved locally, but cloud sync needs attention. Check the cloud status message before refreshing.");
+};
+document.getElementById("clearNationality").onclick=()=>{document.getElementById("fNationality").value="";refreshNationalityPreview();};
+setupCountryDropdown("fNationality","adminCountrySelect","adminCountryMenu",()=>refreshNationalityPreview());
+setupCountryDropdown("countryFilter","countryFilterSelect","countryFilterMenu",value=>{const v=document.getElementById("countryFilter").value.trim();if(!v||countryByName(v))render()});
+document.getElementById("clearCountryFilter").onclick=()=>{document.getElementById("countryFilter").value="";render()};
+render();
+
+/* ================= ESD 4.0.0 Word Smart redesign ================= */
+(function(){
+ const $=id=>document.getElementById(id);
+ let activePage='stats',expandedAwardKey='',milestoneRows=[],milestoneEditing=null;
+ const pageIds={stats:'pageStats',milestone:'pageMilestone',comparison:'pageComparison',awards:'pageAwards',archive:'pageArchive'};
+ function setPage(page){
+  if(!Object.prototype.hasOwnProperty.call(pageIds,page))return;
+  if(page!=='stats'&&activeAccount==='account_2')page='stats';
+  const targetId=pageIds[page];
+  if(!$(targetId))return;
+  activePage=page;
+  Object.entries(pageIds).forEach(([key,id])=>$(id)?.classList.toggle('active',key===page));
+  const navPage=page==='archive'?'awards':page;
+  document.querySelectorAll('#mainTabs [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===navPage));
+  try{if(page==='comparison')fillComparisonSelects();}catch(err){console.error('Comparison page render failed:',err);}
+  try{if(page==='milestone')loadMilestones();}catch(err){console.error('Milestone page load failed:',err);}
+  try{if(page==='awards'||page==='archive')renderPotm();}catch(err){console.error('Awards page render failed:',err);}
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function updatePrimaryNav(){
+  const account2=activeAccount==='account_2',nav=$('mainTabs');
+  nav?.classList.toggle('account-two',account2);
+  document.querySelectorAll('#mainTabs [data-page="milestone"],#mainTabs [data-page="comparison"],#mainTabs [data-page="awards"]').forEach(b=>b.classList.toggle('hidden',account2));
+  if(account2&&activePage!=='stats')setPage('stats');
+  else document.querySelectorAll('#mainTabs [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===(activePage==='archive'?'awards':activePage)));
+ }
+ // A document-level capture listener survives DOM changes and catches taps on nested icons/labels too.
+ document.addEventListener('click',e=>{
+  const b=e.target.closest?.('#mainTabs button[data-page]');
+  if(!b||b.classList.contains('hidden'))return;
+  e.preventDefault();e.stopPropagation();setPage(b.dataset.page);
+ },true);
+ window.esdNavigate=setPage;
+ $('openAwardsArchive')?.addEventListener('click',()=>setPage('archive'));
+ $('backToAwards')?.addEventListener('click',()=>setPage('awards'));
+ // Move the existing comparison controls and results into their own first-class page.
+ const compareDialog=$('compareModal')?.querySelector('.dialog');
+ if(compareDialog){$('pageComparison').appendChild(compareDialog);$('compareModal').remove();}
+ $('compareBtn')?.remove();
+ $('adminBtn').onclick=()=>$('adminModal').classList.add('show');
+ $('closeCompare')?.addEventListener('click',()=>setPage('stats'));
+ // Awards: show only the winner initially. Full ranking expands inline, and collapses in place.
+ function awardRecordForKey(key){const a=String(key).split(':');return archive.find(r=>r.month===a[1]&&awardTypeOf(r)===a[0])||pendingAwardDraft?.records?.find(r=>r.month===a[1]&&awardTypeOf(r)===a[0])||null;}
+ function renderInlineAward(key){
+  const record=awardRecordForKey(key);if(!record)return;
+  if(expandedAwardKey===key){expandedAwardKey='';const openSlot=document.querySelector(`#pageAwards [data-award-slot="${key}"]`);if(openSlot)openSlot.innerHTML='';document.querySelectorAll('#pageAwards [data-archive]').forEach(b=>b.textContent='View Full List');return;}
+  document.querySelectorAll('#pageAwards .awardInlineSlot').forEach(slot=>slot.innerHTML='');expandedAwardKey=key;
+  const slot=document.querySelector(`#pageAwards [data-award-slot="${key}"]`);if(!slot)return;
+  const type=awardTypeOf(record),candidates=record.candidates||[],g=type==='gants',ballon=type==='ballon',limit=ballon?10:3,headers=g?['#','Player','Points']:['#','Player','Matches','Goals','Assists','Points'];
+  const rows=candidates.slice(0,limit).map((p,i)=>`<tr><td>${i+1}</td><td>${awardIdentityHTML(p)}</td>${g?`<td class="highlight">${Number(p.points||0).toFixed(2)}</td>`:`<td>${+p.addedMatches||0}</td><td>${+p.addedGoals||0}</td><td>${+p.addedAssists||0}</td><td class="highlight">${awardPoints(p,type)}</td>`}</tr>`).join('');
+  const formula=g?'Goalkeeper award points are calculated using the existing eGants formula.':ballon?'Points = (Goals + Assists) × 2.':'The existing monthly award points formula and ranking are unchanged.';
+  slot.innerHTML=`<div class="awardInlineHead"><h3>${esc(record.label)} · ${esc(awardName(type))} · Top ${limit}</h3><button class="btn" type="button" data-collapse-award="${key}">Show Less</button></div><div class="tableWrap awardTableWrap"><table class="awardTable"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${headers.length}">No nominees available.</td></tr>`}</tbody></table></div><p class="sortHint">${formula}</p>`;
+  document.querySelectorAll('#pageAwards [data-archive]').forEach(b=>b.textContent=b.dataset.archive===key?'Show Less':'View Full List');
+  slot.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ document.body.addEventListener('click',e=>{const close=e.target.closest('#pageAwards [data-collapse-award]');if(close){e.stopImmediatePropagation();renderInlineAward(close.dataset.collapseAward);return;}const b=e.target.closest('#pageAwards [data-archive]');if(b){e.stopImmediatePropagation();renderInlineAward(b.dataset.archive);}},true);
+
+ // Keep archive cards month-by-month. Their View Full List action retains the full nominee detail modal.
+ // Milestones: public read, authenticated admin create/edit/delete. Player photo always comes from Account 1 player records.
+ function milestonePlayerById(id){return players.find(p=>String(p.id)===String(id))||null;}
+ function milestonePhoto(row){const p=row.player_id?milestonePlayerById(row.player_id):null;return p?.playerPhoto||'';}
+ function renderMilestones(){const root=$('milestoneFeed');if(!root)return;
+  if(!milestoneRows.length){root.innerHTML='<div class="sectionNote">No milestones have been published yet.</div>';return;}
+  root.innerHTML=milestoneRows.map(row=>{const photo=row.player_photo_url||milestonePhoto(row);return `<article class="milestoneCard"><div class="milestonePhoto">${photo?`<img src="${esc(photo)}" alt="${esc(row.player_name)}">`:esc(initials(row.player_name))}</div><div><div class="milestoneDate">${esc(new Date(row.milestone_date+'T00:00:00').toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}))}</div><div class="milestoneMeta">${esc(row.player_name)}</div><h3>${esc(row.title)}</h3><p>${esc(row.description)}</p>${adminSession?`<div class="milestoneActions"><button class="btn" data-milestone-edit="${row.id}">Edit</button><button class="btn" data-milestone-delete="${row.id}">Delete</button></div>`:''}</div></article>`}).join('');
+ }
+ async function loadMilestones(){const root=$('milestoneFeed');if(!root)return;if(!supabaseClient){root.innerHTML='<div class="sectionNote">Supabase connection is unavailable. Milestones cannot be loaded.</div>';return;}
+  root.innerHTML='<div class="sectionNote">Loading milestones…</div>';
+  const {data,error}=await supabaseClient.from('milestones').select('*').order('milestone_date',{ascending:false}).order('created_at',{ascending:false});
+  if(error){console.error(error);root.innerHTML=`<div class="sectionNote">Could not load milestones: ${esc(error.message)}</div>`;return;}
+  milestoneRows=data||[];renderMilestones();fillMilestonePlayerOptions();
+ }
+ function fillMilestonePlayerOptions(){const select=$('milestonePlayer');if(!select)return;const current=select.value;const accountOne=activeAccount==='account_1'?players:[];select.innerHTML='<option value="">Select a player</option>'+accountOne.filter(p=>p.id!==undefined&&p.id!==null).slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if(current)select.value=current;}
+ function resetMilestoneForm(){ $('milestoneForm').reset();$('milestoneEditId').value='';$('milestoneSave').textContent='Publish Milestone';$('milestoneCancel').classList.add('hidden');milestoneEditing=null;}
+ $('milestoneForm').addEventListener('submit',async e=>{e.preventDefault();if(!adminSession){alert('Sign in as admin to publish a milestone.');return;}const player=milestonePlayerById($('milestonePlayer').value);if(!player){alert('Select a player from the Player Database.');return;}
+  const payload={player_id:player.id,player_name:player.name,player_photo_url:player.playerPhoto||null,title:$('milestoneTitle').value.trim(),description:$('milestoneDescription').value.trim(),milestone_date:$('milestoneDate').value,published:true,updated_at:new Date().toISOString()};
+  if(!payload.title||!payload.description||!payload.milestone_date){alert('Complete all milestone fields.');return;}
+  $('milestoneSave').disabled=true;
+  try{let result;if(milestoneEditing)result=await supabaseClient.from('milestones').update(payload).eq('id',milestoneEditing);else result=await supabaseClient.from('milestones').insert(payload);
+   if(result.error)throw result.error;resetMilestoneForm();await loadMilestones();alert('Milestone saved successfully.');
+  }catch(err){alert('Could not save milestone: '+err.message);}finally{$('milestoneSave').disabled=false;}
+ });
+ $('milestoneCancel').onclick=resetMilestoneForm;
+ $('milestoneFeed').addEventListener('click',async e=>{const edit=e.target.closest('[data-milestone-edit]'),del=e.target.closest('[data-milestone-delete]');if(edit){const row=milestoneRows.find(x=>String(x.id)===edit.dataset.milestoneEdit);if(!row)return;fillMilestonePlayerOptions();$('milestonePlayer').value=row.player_id||'';$('milestoneTitle').value=row.title;$('milestoneDate').value=row.milestone_date;$('milestoneDescription').value=row.description;$('milestoneEditId').value=row.id;milestoneEditing=row.id;$('milestoneSave').textContent='Save Changes';$('milestoneCancel').classList.remove('hidden');$('milestoneComposer').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(del){if(!adminSession||!confirm('Delete this milestone?'))return;const {error}=await supabaseClient.from('milestones').delete().eq('id',del.dataset.milestoneDelete);if(error){alert('Could not delete milestone: '+error.message);return;}await loadMilestones();}
+ });
+ // Refresh nav and milestone permissions whenever the account or authentication changes.
+ const originalSwitchAccount=switchAccount;
+ switchAccount=async function(id){await originalSwitchAccount(id);updatePrimaryNav();if(activePage==='milestone')loadMilestones();};
+ const originalUpdateAuthUI=updateAuthUI;
+ updateAuthUI=function(){originalUpdateAuthUI();if($('milestoneComposer'))$('milestoneComposer').style.display=adminSession?'block':'none';if(activePage==='milestone')renderMilestones();};
+ // Account-specific bottom navigation: Account 2 intentionally exposes Stats only.
+ updatePrimaryNav();
+ // On load, move all page content into the new navigation model and load public milestones only when opened.
+})();
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<script id="esd-400-single-fullpage-layer">
+(()=>{const ids=["profileModal","compareModal","archiveModal","adminModal"];const hideOthers=active=>ids.forEach(id=>{const el=document.getElementById(id);if(el&&el!==active)el.classList.remove("show")});const observer=new MutationObserver(records=>{for(const rec of records){const el=rec.target;if(el.classList&&el.classList.contains("modal")&&el.classList.contains("show"))hideOthers(el)}});const start=()=>{ids.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el,{attributes:true,attributeFilter:["class"]})});const shown=ids.map(id=>document.getElementById(id)).find(el=>el&&el.classList.contains("show"));if(shown)hideOthers(shown)};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start()})();
+</script>
+
+
+
+
+
+
+
+
+
+</body></html>
